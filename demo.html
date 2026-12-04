@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Interactive Demo - Isco Branding Studio</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .industry-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .tab-btn { padding: 11px 18px; border-radius: 11px; border: 1px solid rgba(148,163,184,0.22); background: rgba(11,18,36,0.55); color: #94A3B8; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+    .tab-btn.active { background: linear-gradient(135deg, #F3D372 0%, #C89B2B 100%); color: #070A12; border-color: transparent; box-shadow: 0 4px 18px rgba(212,175,55,0.32); }
+    .demo-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: start; }
+    .item-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 12px; background: rgba(4,7,17,0.55); border: 1px solid rgba(148,163,184,0.16); margin-bottom: 10px; }
+    .qty-controls { display: inline-flex; align-items: center; gap: 10px; }
+    .qty-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.22); background: rgba(255,255,255,0.06); color: #F8FAFC; font-weight: 800; cursor: pointer; }
+    .summary-line { display: flex; justify-content: space-between; padding: 8px 0; color: #94A3B8; font-size: 0.94rem; }
+    .summary-total { display: flex; justify-content: space-between; padding: 14px 0 6px; margin-top: 8px; border-top: 1px solid rgba(148,163,184,0.16); font-size: 1.25rem; font-weight: 800; color: #E5C158; }
+    @media (max-width: 820px) { .demo-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand"><span class="brand-mark">IS</span><span>Isco Branding Studio</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Packages</a>
+        <a href="demo.html" class="active">Live Demo</a>
+        <a href="portfolio.html">Work</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Book 24-Hr Slot</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" style="padding-bottom: 24px;">
+      <div class="container">
+        <div class="badge">Multi-Industry Sandbox - 3 Live Service Lines</div>
+        <h1>Switch Between 3 Business Lines to Test Your <span>Smart Quote App</span>.</h1>
+        <p class="lead">Select a service line below to calculate Naira totals live and download an instant PDF proforma.</p>
+        <div class="industry-tabs">
+          <button type="button" class="tab-btn active" id="tab-corporate">1. Corporate &amp; Advisory</button>
+          <button type="button" class="tab-btn" id="tab-catering">2. Food, Cakes &amp; Catering</button>
+          <button type="button" class="tab-btn" id="tab-fashion">3. Luxury Fashion &amp; Beauty</button>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container demo-layout">
+        <div class="card">
+          <div class="section-eyebrow">Step 1 - Customize Preview Brand</div>
+          <div class="grid-2" style="gap: 12px; margin-bottom: 18px;">
+            <div class="field-group" style="margin-bottom: 0;">
+              <label for="demoBrand">Business / Firm Name</label>
+              <input id="demoBrand" class="input" type="text" value="Victoria Island Corporate Advisory" />
+            </div>
+            <div class="field-group" style="margin-bottom: 0;">
+              <label for="demoClient">Client / Company Name</label>
+              <input id="demoClient" class="input" type="text" value="Meridian Logistics Group" />
+            </div>
+          </div>
+          <div class="section-eyebrow" style="margin-top: 10px;">Step 2 - Select Services or Products</div>
+          <div id="catalogList"></div>
+          <div class="field-group" style="margin-top: 14px; margin-bottom: 0;">
+            <label for="deliveryZone" id="zoneLabel">Service Mode / Dispatch Option</label>
+            <select id="deliveryZone" class="select"></select>
+          </div>
+        </div>
+        <div class="card card-highlight">
+          <div class="section-eyebrow" id="industryBadge">Corporate &amp; Advisory Line</div>
+          <h3 id="previewHeader">Victoria Island Corporate Advisory</h3>
+          <p style="margin-bottom: 14px;">Instant Naira proforma &amp; checkout summary:</p>
+          <div id="selectedItemsList" style="margin-bottom: 12px;"></div>
+          <div class="summary-line"><span>Subtotal</span><strong id="subTotalText" style="color: var(--text-main);">NGN 0</strong></div>
+          <div class="summary-line"><span id="feeTitleText">Logistics / Filing Fee</span><strong id="deliveryText" style="color: var(--text-main);">NGN 0</strong></div>
+          <div class="summary-total"><span>Total Quote</span><span id="grandTotalText">NGN 0</span></div>
+          <div style="display: grid; gap: 10px; margin-top: 18px;">
+            <button id="downloadPdfBtn" type="button" class="btn btn-primary" style="width: 100%;">Download Branded Naira PDF Quote</button>
+            <button id="sendWaBtn" type="button" class="btn btn-secondary" style="width: 100%;">Send Order to WhatsApp</button>
+          </div>
+          <p style="font-size: 0.8rem; margin-top: 12px;">Built for your catalog, logo, and bank details in 24 hours. <a href="contact.html" style="color: var(--emerald); text-decoration: underline;">Reserve your slot</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color: var(--text-main);">Isco Branding Studio</strong>
+        <p style="margin-top: 6px;">Independent Creative &amp; Digital Studio - Lagos, Nigeria</p>
+        <p style="margin-top: 4px;">WhatsApp: 09157679631 - Email: iscobrandings@gmail.com</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Packages</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms &amp; Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="demo.js"></script>
+</body>
+</html>

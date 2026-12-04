@@ -1,0 +1,188 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a 24-Hour Slot â€” Isco Branding Studio</title>
+  <meta name="description" content="Reserve your 24-hour Smart WhatsApp Quote & Auto-PDF Bio-Link build with Isco Branding Studio in Lagos." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">IS</span>
+        <span>Isco Branding Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Packages</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="portfolio.html">Work</a>
+        <a href="contact.html" class="btn btn-primary btn-sm active">Book 24-Hr Slot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom: 24px;">
+      <div class="container">
+        <div class="badge">Fast Onboarding â€¢ Lagos & Nationwide</div>
+        <h1>Lock Your <span>24-Hour Build Slot</span> Today.</h1>
+        <p class="lead">
+          Fill in your brand details below to send your project brief directly to our studio desk via WhatsApp or Email.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" style="align-items: start;">
+        <div class="card card-highlight">
+          <div class="section-eyebrow">Project Brief</div>
+          <h3 style="margin-bottom: 16px;">Tell Us About Your Business</h3>
+
+          <form id="bookingForm">
+            <div class="field-group">
+              <label for="bizName">Business / Brand Name *</label>
+              <input id="bizName" class="input" type="text" placeholder="e.g. Victoria Island Glow Skincare" required />
+            </div>
+
+            <div class="field-group">
+              <label for="contactName">Your Name *</label>
+              <input id="contactName" class="input" type="text" placeholder="e.g. Tunde Adeyemi" required />
+            </div>
+
+            <div class="field-group">
+              <label for="pkgSelect">Preferred Package</label>
+              <select id="pkgSelect" class="select">
+                <option value="Starter Bio-Link (â‚¦45,000)">Starter Bio-Link â€” â‚¦45,000 (24-Hr Delivery)</option>
+                <option value="Pro Quote + Auto-PDF (â‚¦75,000)" selected>Pro Quote + Auto-PDF â€” â‚¦75,000 (Most Popular)</option>
+                <option value="Brand Site + Order App (â‚¦130,000)">Brand Site + Order App â€” â‚¦130,000 (Full Studio)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="igHandle">Instagram / TikTok Handle</label>
+              <input id="igHandle" class="input" type="text" placeholder="e.g. @yourbrandng" />
+            </div>
+
+            <div class="field-group">
+              <label for="notes">Approximate Number of Items & Notes</label>
+              <textarea id="notes" class="textarea" rows="3" placeholder="e.g. About 20 products, need Lekki & Mainland delivery options..."></textarea>
+            </div>
+
+            <div style="display: grid; gap: 10px; margin-top: 18px;">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Send Brief via WhatsApp (09157679631) â†’
+              </button>
+              <button id="emailBriefBtn" type="button" class="btn btn-secondary" style="width: 100%;">
+                Send Brief via Email Instead
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div style="display: grid; gap: 18px;">
+          <div class="card">
+            <div class="section-eyebrow">Direct Studio Desk</div>
+            <h3>Fast Response Hours</h3>
+            <p style="margin-top: 8px;"><strong>WhatsApp / Phone:</strong> 09157679631</p>
+            <p style="margin-top: 4px;"><strong>Email:</strong> iscobrandings@gmail.com</p>
+            <p style="margin-top: 4px;"><strong>Location:</strong> Lagos, Nigeria (Remote Nationwide Service)</p>
+            <p style="margin-top: 4px;"><strong>Hours:</strong> Monday â€“ Saturday, 9:00 AM â€“ 7:00 PM WAT</p>
+          </div>
+
+          <div class="card">
+            <div class="section-eyebrow">What To Prepare</div>
+            <h3>3 Things Needed to Start</h3>
+            <ul class="feature-list" style="margin-bottom: 0;">
+              <li>Your current price list (text, photo, or PDF)</li>
+              <li>Your logo & brand colors (or we style a clean palette for you)</li>
+              <li>70% mobilization deposit to reserve your 24-hour slot</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color: var(--text-main);">Isco Branding Studio</strong>
+        <p style="margin-top: 6px;">Independent Creative & Digital Studio â€¢ Lagos, Nigeria</p>
+        <p style="margin-top: 4px;">WhatsApp: 09157679631 â€¢ Email: iscobrandings@gmail.com</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Packages</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="terms.html">Terms & Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+    <script>
+    (function preselectPackage() {
+      const params = new URLSearchParams(window.location.search);
+      const pkg = params.get("pkg");
+      if (!pkg) return;
+      const select = document.getElementById("pkgSelect");
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options.item(i).value.indexOf(pkg) !== -1) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+    })();
+
+    function logContactLead(sourceLabel) {
+      const biz = document.getElementById("bizName").value.trim() || "Not specified";
+      const name = document.getElementById("contactName").value.trim() || "Not specified";
+      const pkg = document.getElementById("pkgSelect").value;
+      const ig = document.getElementById("igHandle").value.trim() || "None";
+      const notes = document.getElementById("notes").value.trim() || "Ready to share price list";
+      const fullSummary = "Business: " + biz + " | Contact: " + name + " | Package: " + pkg + " | Handle: " + ig + " | Notes: " + notes;
+      try {
+        fetch("https://script.google.com/macros/s/AKfycbwO_Saj8zJT6ri_DWwBbZNm9Ff3-IRTBd_qn5tbUhf_-IMaAdP3RwltRpDKF6r0jSWoqg/exec", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            source: sourceLabel,
+            business: biz,
+            client: name,
+            category: pkg,
+            amount: ig,
+            summary: fullSummary
+          })
+        });
+      } catch (e) {}
+      return fullSummary;
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const summary = logContactLead("Booking Form (WhatsApp)");
+      const waText = "Hello Isco Branding Studio! I want to book a build slot:\n\n" + summary;
+      setTimeout(function() {
+        window.location.href = "https://wa.me/2349157679631?text=" + encodeURIComponent(waText);
+      }, 250);
+    });
+
+    document.getElementById("emailBriefBtn").addEventListener("click", function() {
+      const biz = document.getElementById("bizName").value.trim() || "New Studio Project";
+      const summary = logContactLead("Booking Form (Email)");
+      setTimeout(function() {
+        window.location.href = "mailto:iscobrandings@gmail.com" + encodeURIComponent("24-Hr Build Slot Inquiry - " + biz) + "&body=" + encodeURIComponent(summary);
+      }, 250);
+    });
+  </script>
+</body>
+</html>
+
+
+
+

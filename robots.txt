@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iscobrandingstudio.pages.dev/sitemap.xml
