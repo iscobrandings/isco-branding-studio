@@ -5,8 +5,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Isco Branding Studio — Smart WhatsApp Quote & Order Apps for Lagos Brands</title>
   <meta name="description" content="Isco Branding Studio builds ultra-fast Smart WhatsApp Quote & Auto-PDF Bio-Link web apps for Lagos businesses in 24 hours. ₦0 monthly hosting fees." />
-  <link rel="stylesheet" href="style.css" />
   <meta name="google-site-verification" content="oM5vGrf6kK38M0kdOsprwK-2DpQHQ5dFSygbmv6hzP4" />
+
+  <!-- Open Graph & Social Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Isco Branding Studio — Turn Your Price List Into a 24-Hr Smart Order App" />
+  <meta property="og:description" content="Stop losing 60% of IG & WhatsApp buyers to slow DM price replies. Custom Naira quote calculator + 1-click PDF proforma delivered in 24 hours. ₦0 monthly fees." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Isco Branding Studio — Smart WhatsApp Order Apps (Lagos)" />
+  <meta name="twitter:description" content="Custom mobile quote calculator & instant Naira PDF generator for Lagos brands. Built in 24 hours." />
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Mobile Nav & Overflow Protection */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    @media (max-width: 640px) {
+      .nav-bar { flex-direction: column; gap: 12px; padding: 14px 0; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 0.9rem; }
+      .hero h1 { font-size: 1.85rem; line-height: 1.2; }
+    }
+
+    /* Comparison Table */
+    .compare-wrap { overflow-x: auto; margin-top: 28px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); }
+    .compare-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+    .compare-table th, .compare-table td { padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .compare-table th { background: rgba(255,255,255,0.04); font-weight: 700; }
+    .tag-bad { color: #f87171; font-weight: 600; }
+    .tag-good { color: #34d399; font-weight: 700; }
+
+    /* Interactive Leakage Calculator */
+    .calc-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 28px;
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 768px) { .calc-box { grid-template-columns: 1fr; } }
+    .calc-field { margin-bottom: 16px; }
+    .calc-field label { display: block; font-size: 0.9rem; margin-bottom: 6px; opacity: 0.9; }
+    .calc-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.25);
+      color: inherit;
+      font-size: 1rem;
+    }
+    .calc-result {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
+    }
+    .calc-big { font-size: 2rem; font-weight: 800; color: #34d399; margin: 8px 0; }
+
+    /* Floating Sticky Mobile CTA */
+    .floating-cta {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 999;
+      background: #10b981;
+      color: #06281e;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .floating-cta:hover { transform: translateY(-2px); }
+  </style>
 </head>
 <body>
 
@@ -85,6 +164,68 @@
             <p>Corporate and serious retail buyers want a clean Naira quote or stamped receipt immediately before transferring funds.</p>
           </div>
         </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Manual DM / Linktree</th>
+                <th>Isco Smart Order App</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Price Discovery</strong></td>
+                <td class="tag-bad">Buyer asks "How much?" & waits</td>
+                <td class="tag-good">Instant tap-to-total Naira calculator</td>
+              </tr>
+              <tr>
+                <td><strong>WhatsApp Checkout</strong></td>
+                <td class="tag-bad">Scattered messages & voice notes</td>
+                <td class="tag-good">Pre-formatted order list sent in 1 tap</td>
+              </tr>
+              <tr>
+                <td><strong>Branded PDF Proforma</strong></td>
+                <td class="tag-bad">Manual Canva/Word editing</td>
+                <td class="tag-good">Auto-generated Naira PDF in 1 second</td>
+              </tr>
+              <tr>
+                <td><strong>Recurring Cost</strong></td>
+                <td class="tag-bad">$10–$29/mo subscription drain</td>
+                <td class="tag-good">₦0/month forever (One-time build)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Revenue Recovery Estimator</div>
+          <h2>Calculate How Much Slow DM Replies Cost You Monthly</h2>
+          <p>Adjust your daily DMs and average order value below to see what recovering just 35% of drop-offs adds to your bottom line.</p>
+        </div>
+
+        <div class="calc-box">
+          <div>
+            <div class="calc-field">
+              <label for="dmCount">Daily "How much?" DMs Received</label>
+              <input type="number" id="dmCount" value="15" min="1" max="500" oninput="calcIscoRoi()" />
+            </div>
+            <div class="calc-field" style="margin-bottom: 0;">
+              <label for="avgOrder">Average Customer Order Value (₦)</label>
+              <input type="number" id="avgOrder" value="25000" min="1000" step="1000" oninput="calcIscoRoi()" />
+            </div>
+          </div>
+          <div class="calc-result">
+            <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85;">Estimated Monthly Sales Leaked to Slow Replies</div>
+            <div class="calc-big" id="leakedOut">₦3,937,500</div>
+            <p style="font-size: 0.9rem; margin: 0;">One <strong>₦45,000</strong> Smart Order App pays for itself after just <strong>2 recovered orders</strong>.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -149,6 +290,17 @@
     </div>
   </footer>
 
+  <a href="contact.html" class="floating-cta" aria-label="Book 24-Hour Slot">⚡ Book 24-Hr Slot →</a>
+
+  <script>
+    function calcIscoRoi() {
+      var dms = parseFloat(document.getElementById("dmCount").value) || 0;
+      var order = parseFloat(document.getElementById("avgOrder").value) || 0;
+      var monthlyLoss = Math.round(dms * 30 * 0.35 * order);
+      document.getElementById("leakedOut").textContent = "₦" + monthlyLoss.toLocaleString("en-NG");
+    }
+    calcIscoRoi();
+  </script>
+
 </body>
 </html>
-
