@@ -3,9 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms of Service & Privacy � Isco Branding Studio</title>
+  <title>Terms of Service &amp; Privacy &mdash; Isco Branding Studio</title>
   <meta name="description" content="Project terms, 70/30 payment milestones, revision policy, and privacy commitment for Isco Branding Studio." />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    html, body { max-width: 100%; overflow-x: hidden; }
+    @media (max-width: 640px) {
+      .nav-bar { flex-direction: column; gap: 12px; padding: 14px 0; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 0.9rem; }
+      .hero h1 { font-size: 1.85rem; line-height: 1.2; }
+    }
+    .floating-cta {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 999;
+      background: #10b981;
+      color: #06281e;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      font-size: 0.92rem;
+    }
+  </style>
 </head>
 <body>
 
@@ -28,10 +50,10 @@
   <main>
     <section class="hero" style="padding-bottom: 24px;">
       <div class="container">
-        <div class="badge">Studio Policy � Clear & Fair</div>
-        <h1>Terms of Service & <span>Privacy Commitment</span>.</h1>
+        <div class="badge">Studio Policy &bull; Clear &amp; Fair</div>
+        <h1>Terms of Service &amp; <span>Privacy Commitment</span>.</h1>
         <p class="lead">
-          Last updated: December 2026 � Isco Branding Studio (Independent Creative & Digital Studio, Lagos, Nigeria).
+          Last updated: December 2026 &bull; Isco Branding Studio (Independent Creative &amp; Digital Studio, Lagos, Nigeria).
         </p>
       </div>
     </section>
@@ -44,17 +66,17 @@
         </div>
 
         <div class="card">
-          <h3>2. Turnaround Time & Client Content</h3>
+          <h3>2. Turnaround Time &amp; Client Content</h3>
           <p>Standard 24-hour and 48-hour turnaround clocks start once both the 70% deposit and complete price list/brand assets are received. Delays in supplying product prices or feedback extend delivery accordingly.</p>
         </div>
 
         <div class="card">
-          <h3>3. Hosting & Custom Domains</h3>
-          <p>All builds are engineered as zero-monthly-fee static web applications deployed on global edge CDN (`*.pages.dev`). If a client prefers a custom `.com` or `.com.ng` domain, annual domain registration fees are paid directly to the client's chosen registrar.</p>
+          <h3>3. Hosting &amp; Custom Domains</h3>
+          <p>All builds are engineered as zero-monthly-fee static web applications deployed on global edge CDN (<code>*.pages.dev</code>). If a client prefers a custom <code>.com</code> or <code>.com.ng</code> domain, annual domain registration fees are paid directly to the client's chosen registrar.</p>
         </div>
 
         <div class="card">
-          <h3>4. Privacy & Data Handling</h3>
+          <h3>4. Privacy &amp; Data Handling</h3>
           <p>Our Smart Quote and Auto-PDF tools run locally inside the buyer's browser. We do not sell, rent, or harvest customer order data or personal contact details submitted through our forms.</p>
         </div>
       </div>
@@ -65,8 +87,8 @@
     <div class="container footer-grid">
       <div>
         <strong style="color: var(--text-main);">Isco Branding Studio</strong>
-        <p style="margin-top: 6px;">Independent Creative & Digital Studio � Lagos, Nigeria</p>
-        <p style="margin-top: 4px;">WhatsApp: 09157679631 � Email: iscobrandings@gmail.com</p>
+        <p style="margin-top: 6px;">Independent Creative &amp; Digital Studio &bull; Lagos, Nigeria</p>
+        <p style="margin-top: 4px;">WhatsApp: 09157679631 &bull; Email: iscobrandings@gmail.com</p>
       </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
@@ -77,6 +99,8 @@
       </div>
     </div>
   </footer>
+
+  <a href="https://wa.me." class="floating-cta" target="_blank" rel="noopener">Chat on WhatsApp &rarr;</a>
 
 </body>
 </html>
