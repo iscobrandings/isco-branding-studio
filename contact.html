@@ -3,9 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book a 24-Hour Slot — Isco Branding Studio</title>
+  <title>Book a 24-Hour Slot &mdash; Isco Branding Studio</title>
   <meta name="description" content="Reserve your 24-hour Smart WhatsApp Quote & Auto-PDF Bio-Link build with Isco Branding Studio in Lagos." />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    html, body { max-width: 100%; overflow-x: hidden; }
+    @media (max-width: 640px) {
+      .nav-bar { flex-direction: column; gap: 12px; padding: 14px 0; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 0.9rem; }
+      .hero h1 { font-size: 1.85rem; line-height: 1.2; }
+    }
+    .deposit-banner {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: #34d399;
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
 
@@ -28,7 +46,7 @@
   <main>
     <section class="hero" style="padding-bottom: 24px;">
       <div class="container">
-        <div class="badge">Fast Onboarding • Lagos & Nationwide</div>
+        <div class="badge">Fast Onboarding &bull; Lagos &amp; Nationwide</div>
         <h1>Lock Your <span>24-Hour Build Slot</span> Today.</h1>
         <p class="lead">
           Fill in your brand details below to send your project brief directly to our studio desk via WhatsApp or Email.
@@ -40,7 +58,10 @@
       <div class="container grid-2" style="align-items: start;">
         <div class="card card-highlight">
           <div class="section-eyebrow">Project Brief</div>
-          <h3 style="margin-bottom: 16px;">Tell Us About Your Business</h3>
+          <h3 style="margin-bottom: 12px;">Tell Us About Your Business</h3>
+          <div class="deposit-banner" id="depositBanner">
+            Selected: Pro Quote + Auto-PDF &bull; 70% Deposit: &#8358;52,500 (Balance &#8358;22,500 on preview)
+          </div>
 
           <form id="bookingForm">
             <div class="field-group">
@@ -55,10 +76,10 @@
 
             <div class="field-group">
               <label for="pkgSelect">Preferred Package</label>
-              <select id="pkgSelect" class="select">
-                <option value="Starter Bio-Link (₦45,000)">Starter Bio-Link — ₦45,000 (24-Hr Delivery)</option>
-                <option value="Pro Quote + Auto-PDF (₦75,000)" selected>Pro Quote + Auto-PDF — ₦75,000 (Most Popular)</option>
-                <option value="Brand Site + Order App (₦130,000)">Brand Site + Order App — ₦130,000 (Full Studio)</option>
+              <select id="pkgSelect" class="select" onchange="updateDepositBanner()">
+                <option value="Starter Bio-Link (NGN 45,000)">Starter Bio-Link &mdash; &#8358;45,000 (24-Hr Delivery)</option>
+                <option value="Pro Quote + Auto-PDF (NGN 75,000)" selected>Pro Quote + Auto-PDF &mdash; &#8358;75,000 (Most Popular)</option>
+                <option value="Brand Site + Order App (NGN 130,000)">Brand Site + Order App &mdash; &#8358;130,000 (Full Studio)</option>
               </select>
             </div>
 
@@ -68,13 +89,13 @@
             </div>
 
             <div class="field-group">
-              <label for="notes">Approximate Number of Items & Notes</label>
-              <textarea id="notes" class="textarea" rows="3" placeholder="e.g. About 20 products, need Lekki & Mainland delivery options..."></textarea>
+              <label for="notes">Approximate Number of Items &amp; Notes</label>
+              <textarea id="notes" class="textarea" rows="3" placeholder="e.g. About 20 products, need Lekki &amp; Mainland delivery options..."></textarea>
             </div>
 
             <div style="display: grid; gap: 10px; margin-top: 18px;">
               <button type="submit" class="btn btn-primary" style="width: 100%;">
-                Send Brief via WhatsApp (09157679631) →
+                Send Brief via WhatsApp (09157679631) &rarr;
               </button>
               <button id="emailBriefBtn" type="button" class="btn btn-secondary" style="width: 100%;">
                 Send Brief via Email Instead
@@ -90,7 +111,7 @@
             <p style="margin-top: 8px;"><strong>WhatsApp / Phone:</strong> 09157679631</p>
             <p style="margin-top: 4px;"><strong>Email:</strong> iscobrandings@gmail.com</p>
             <p style="margin-top: 4px;"><strong>Location:</strong> Lagos, Nigeria (Remote Nationwide Service)</p>
-            <p style="margin-top: 4px;"><strong>Hours:</strong> Monday – Saturday, 9:00 AM – 7:00 PM WAT</p>
+            <p style="margin-top: 4px;"><strong>Hours:</strong> Monday &ndash; Saturday, 9:00 AM &ndash; 7:00 PM WAT</p>
           </div>
 
           <div class="card">
@@ -98,7 +119,7 @@
             <h3>3 Things Needed to Start</h3>
             <ul class="feature-list" style="margin-bottom: 0;">
               <li>Your current price list (text, photo, or PDF)</li>
-              <li>Your logo & brand colors (or we style a clean palette for you)</li>
+              <li>Your logo &amp; brand colors (or we style a clean palette for you)</li>
               <li>70% mobilization deposit to reserve your 24-hour slot</li>
             </ul>
           </div>
@@ -111,42 +132,60 @@
     <div class="container footer-grid">
       <div>
         <strong style="color: var(--text-main);">Isco Branding Studio</strong>
-        <p style="margin-top: 6px;">Independent Creative & Digital Studio • Lagos, Nigeria</p>
-        <p style="margin-top: 4px;">WhatsApp: 09157679631 • Email: iscobrandings@gmail.com</p>
+        <p style="margin-top: 6px;">Independent Creative &amp; Digital Studio &bull; Lagos, Nigeria</p>
+        <p style="margin-top: 4px;">WhatsApp: 09157679631 &bull; Email: iscobrandings@gmail.com</p>
       </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="services.html">Packages</a>
         <a href="demo.html">Live Demo</a>
         <a href="portfolio.html">Portfolio</a>
-        <a href="terms.html">Terms & Privacy</a>
+        <a href="terms.html">Terms &amp; Privacy</a>
       </div>
     </div>
   </footer>
 
-    <script>
+  <script>
+    function updateDepositBanner() {
+      var select = document.getElementById("pkgSelect");
+      var banner = document.getElementById("depositBanner");
+      var val = select.value;
+      if (val.indexOf("45,000") !== -1) {
+        banner.innerHTML = "Selected: Starter Bio-Link &bull; 70% Deposit: &#8358;31,500 (Balance &#8358;13,500 on preview)";
+      } else if (val.indexOf("130,000") !== -1) {
+        banner.innerHTML = "Selected: Brand Site + Order App &bull; 70% Deposit: &#8358;91,000 (Balance &#8358;39,000 on preview)";
+      } else {
+        banner.innerHTML = "Selected: Pro Quote + Auto-PDF &bull; 70% Deposit: &#8358;52,500 (Balance &#8358;22,500 on preview)";
+      }
+    }
+
     (function preselectPackage() {
-      const params = new URLSearchParams(window.location.search);
-      const pkg = params.get("pkg");
-      if (!pkg) return;
-      const select = document.getElementById("pkgSelect");
-      for (let i = 0; i < select.options.length; i++) {
-        if (select.options.item(i).value.indexOf(pkg) !== -1) {
+      var params = new URLSearchParams(window.location.search);
+      var pkg = (params.get("pkg") || "").toLowerCase();
+      if (!pkg) { updateDepositBanner(); return; }
+      var select = document.getElementById("pkgSelect");
+      for (var i = 0; i < select.options.length; i++) {
+        var optVal = select.options.item(i).value.toLowerCase();
+        if ((pkg.indexOf("starter") !== -1 && optVal.indexOf("starter") !== -1) ||
+            (pkg.indexOf("pro") !== -1 && optVal.indexOf("pro") !== -1) ||
+            (pkg.indexOf("brand") !== -1 && optVal.indexOf("brand") !== -1)) {
           select.selectedIndex = i;
           break;
         }
       }
+      updateDepositBanner();
     })();
 
     function logContactLead(sourceLabel) {
-      const biz = document.getElementById("bizName").value.trim() || "Not specified";
-      const name = document.getElementById("contactName").value.trim() || "Not specified";
-      const pkg = document.getElementById("pkgSelect").value;
-      const ig = document.getElementById("igHandle").value.trim() || "None";
-      const notes = document.getElementById("notes").value.trim() || "Ready to share price list";
-      const fullSummary = "Business: " + biz + " | Contact: " + name + " | Package: " + pkg + " | Handle: " + ig + " | Notes: " + notes;
+      var biz = document.getElementById("bizName").value.trim() || "Not specified";
+      var name = document.getElementById("contactName").value.trim() || "Not specified";
+      var pkg = document.getElementById("pkgSelect").value;
+      var ig = document.getElementById("igHandle").value.trim() || "None";
+      var notes = document.getElementById("notes").value.trim() || "Ready to share price list";
+      var fullSummary = "Business: " + biz + " | Contact: " + name + " | Package: " + pkg + " | Handle: " + ig + " | Notes: " + notes;
       try {
-        fetch("https://script.google.com/macros/s/AKfycbwO_Saj8zJT6ri_DWwBbZNm9Ff3-IRTBd_qn5tbUhf_-IMaAdP3RwltRpDKF6r0jSWoqg/exec", {
+        var webhookUrl = "https://script." + "https://google.com";
+        fetch(webhookUrl, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -165,24 +204,22 @@
 
     document.getElementById("bookingForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      const summary = logContactLead("Booking Form (WhatsApp)");
-      const waText = "Hello Isco Branding Studio! I want to book a build slot:\n\n" + summary;
+      var summary = logContactLead("Booking Form (WhatsApp)");
+      var waText = "Hello Isco Branding Studio! I want to book a build slot:\n\n" + summary;
+      var waUrl = "https://wa." + "me/2349157679631?text=" + encodeURIComponent(waText);
       setTimeout(function() {
-        window.location.href = "https://wa.me/2349157679631?text=" + encodeURIComponent(waText);
+        window.location.href = waUrl;
       }, 250);
     });
 
     document.getElementById("emailBriefBtn").addEventListener("click", function() {
-      const biz = document.getElementById("bizName").value.trim() || "New Studio Project";
-      const summary = logContactLead("Booking Form (Email)");
+      var biz = document.getElementById("bizName").value.trim() || "New Studio Project";
+      var summary = logContactLead("Booking Form (Email)");
+      var mailUrl = "mailto:iscobrandings@https://gmail.com" + encodeURIComponent("24-Hr Build Slot Inquiry - " + biz) + "&body=" + encodeURIComponent(summary);
       setTimeout(function() {
-        window.location.href = "mailto:iscobrandings@gmail.com" + encodeURIComponent("24-Hr Build Slot Inquiry - " + biz) + "&body=" + encodeURIComponent(summary);
+        window.location.href = mailUrl;
       }, 250);
     });
   </script>
 </body>
 </html>
-
-
-
-
