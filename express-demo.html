@@ -8,7 +8,14 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="image/logo.png">
   <style>
-    html, body { max-width: 100%; overflow-x: hidden; }
+        html, body { max-width: 100%; overflow-x: hidden; }
+    @media (max-width: 640px) {
+      .nav-bar { flex-direction: column; gap: 12px; padding: 14px 0; text-align: center; }
+      .brand { justify-content: center; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 8px 12px; font-size: 0.88rem; }
+      .nav-links .btn-sm { width: 100%; max-width: 220px; margin-top: 4px; text-align: center; }
+      .hero h1 { font-size: 1.8rem; line-height: 1.22; }
+    }
     .tab-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 24px 0; }
     .tab-btn {
       padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
@@ -78,13 +85,13 @@
     <div class="container nav-bar">
       <a href="index.html" class="brand">
         <img src="image/logo.png" alt="Isco Branding Studio" style="height: 38px; width: 38px; border-radius: 50%; object-fit: cover; display: block;">
-        <span>Isco Branding Studio</span>
+        <span style="white-space: nowrap;">Isco Branding Studio</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
         <a href="services.html">Packages</a>
-        <a href="demo.html">Business Demo</a>
-        <a href="express-demo.html" class="active">&#8358;25k Express Demo</a>
+        <a href="demo.html">Demo</a>
+        <a href="express-demo.html" class="active">&#8358;25k Express</a>
         <a href="contact.html" class="btn btn-primary btn-sm">Book 24-Hr Slot</a>
       </nav>
     </div>
@@ -234,7 +241,7 @@
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="services.html">Packages</a>
-        <a href="demo.html">Business Demo</a>
+        <a href="demo.html">Demo</a>
         <a href="contact.html">Contact</a>
       </div>
     </div>
