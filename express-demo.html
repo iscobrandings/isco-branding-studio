@@ -109,6 +109,7 @@
           <button class="tab-btn" onclick="switchTab('card', this)">2. Smart Digital Card</button>
           <button class="tab-btn" onclick="switchTab('cv', this)">3. Executive PDF CV</button>
           <button class="tab-btn" onclick="switchTab('aza', this)" style="border-color: #f59e0b;">4. &#8358;10k Smart Aza Link 🔥</button>
+          <button class="tab-btn" onclick="switchTab('campus', this)" style="border-color: #3b82f6;">5. &#8358;5k Uni CGPA &amp; Bio &#127891;</button>
         </div>
       </div>
     </section>
@@ -231,6 +232,61 @@
             </div>
           </div>
 
+          
+          <!-- TAB 5: NGN 5,000 UNI STUDENT SURVIVAL & CGPA BIO-LINK -->
+          <div id="panel-campus" class="demo-panel">
+            <div class="preview-banner" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); border: 2px solid #3b82f6; text-align: left;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="background: #3b82f6; color: #fff; font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 99px;">CAMPUS SURVIVAL PORTAL</span>
+                <span id="cgpaBadge" style="font-size: 0.78rem; color: #34d399; font-weight: 800;">First Class Track</span>
+              </div>
+              <div id="stuNamePreview" style="font-size: 1.15rem; font-weight: 800;">Chinedu Okafor &bull; 300L</div>
+              <div id="stuDeptPreview" style="font-size: 0.8rem; color: #93c5fd; margin-bottom: 10px;">Computer Science &bull; UNILAG</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.35); padding: 10px 12px; border-radius: 10px;">
+                <div>
+                  <div style="font-size: 0.72rem; opacity: 0.75;">PREDICTED CGPA (5.0 SCALE)</div>
+                  <div id="cgpaScorePreview" style="font-size: 1.4rem; font-weight: 800; color: #fbbf24;">4.56 / 5.00</div>
+                </div>
+                <div style="text-align: right; font-size: 0.78rem; color: #cbd5e1;">
+                  <div>Current: <strong id="curGpVal">4.50</strong></div>
+                  <div>This Sem: <strong id="semGpVal">4.67</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <label class="field-lbl">1. Live 5.0-Scale CGPA Predictor</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <input type="number" step="0.01" max="5" min="0" id="prevCgpa" class="demo-input" value="4.50" placeholder="Current CGPA (e.g. 3.45)" oninput="calcUniCgpa()">
+              <select id="semTargetGrade" class="demo-input" onchange="calcUniCgpa()">
+                <option value="5.00">Target Sem: All A&rsquo;s (5.00)</option>
+                <option value="4.67" selected>Target Sem: Mostly A&rsquo;s (4.67)</option>
+                <option value="4.00">Target Sem: All B&rsquo;s (4.00)</option>
+                <option value="3.50">Target Sem: Mix B &amp; C (3.50)</option>
+              </select>
+            </div>
+
+            <label class="field-lbl">2. Instant PDF Assignment Cover Page</label>
+            <input type="text" id="stuNameInput" class="demo-input" placeholder="Student Name & Level (e.g. Zainab Musa • 200L)" oninput="document.getElementById('stuNamePreview').textContent = this.value || 'Chinedu Okafor • 300L'">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <input type="text" id="stuMatricInput" class="demo-input" placeholder="Matric No. (e.g. 210402015)">
+              <input type="text" id="stuCourseInput" class="demo-input" placeholder="Course Code (e.g. CSC 301)">
+            </div>
+            <input type="text" id="stuTopicInput" class="demo-input" placeholder="Assignment Topic (e.g. Data Structures & Algorithms)">
+
+            <div class="copy-pill">
+              <div>
+                <div style="font-size: 0.75rem; opacity: 0.8;">Student Hustle / Course-Rep Aza (OPay)</div>
+                <strong>8123456789 &bull; Chinedu Okafor</strong>
+              </div>
+              <button class="mini-btn" onclick="copyText('8123456789', this)">Copy</button>
+            </div>
+
+            <div class="action-stack">
+              <button class="btn btn-primary" style="width: 100%;" onclick="printAssignmentCover()">Download Printable PDF Assignment Cover</button>
+              <a href="contact.html?pkg=Campus+Survival+CGPA+Link+(NGN+5,000)" class="btn btn-secondary" style="width: 100%; text-align: center;">Order Student Link (&#8358;5,000) &rarr;</a>
+            </div>
+          </div>
+
           <!-- TAB 3: EXECUTIVE INTERACTIVE CV + PDF RESUME -->
           <div id="panel-cv" class="demo-panel">
             <div class="preview-banner banner-slate">
@@ -307,6 +363,40 @@
       w.document.write('<div><strong>Reference:</strong> ' + ref + '</div>');
       w.document.write('</div>');
       w.document.write('<p style="font-size:11px;color:#64748b;margin-top:18px;">Get your own Smart Aza Link for \u20A610k &mdash; Isco Branding Studio</p>');
+      w.document.write('</div></body></html>');
+      w.document.close();
+      w.print();
+    }
+        function calcUniCgpa() {
+      var prev = parseFloat(document.getElementById('prevCgpa').value) || 0;
+      var sem = parseFloat(document.getElementById('semTargetGrade').value) || 0;
+      var avg = ((prev * 2) + sem) / 3;
+      if (avg > 5) avg = 5.00;
+      document.getElementById('curGpVal').textContent = prev.toFixed(2);
+      document.getElementById('semGpVal').textContent = sem.toFixed(2);
+      document.getElementById('cgpaScorePreview').textContent = avg.toFixed(2) + ' / 5.00';
+      var badge = document.getElementById('cgpaBadge');
+      if (avg >= 4.50) { badge.textContent = 'First Class Track'; badge.style.color = '#34d399'; }
+      else if (avg >= 3.50) { badge.textContent = '2:1 Upper Track'; badge.style.color = '#fbbf24'; }
+      else if (avg >= 2.40) { badge.textContent = '2:2 Lower Track'; badge.style.color = '#60a5fa'; }
+      else { badge.textContent = 'Carryover Rescue Mode'; badge.style.color = '#f87171'; }
+    }
+    function printAssignmentCover() {
+      var stu = document.getElementById('stuNamePreview').textContent;
+      var matric = document.getElementById('stuMatricInput').value || "210402015";
+      var course = document.getElementById('stuCourseInput').value || "CSC 301 - OPERATING SYSTEMS";
+      var topic = document.getElementById('stuTopicInput').value || "Analysis of Process Scheduling Algorithms";
+      var w = window.open('', '_blank', 'width=680,height=840');
+      w.document.write('<html><body style="margin:0;padding:48px;font-family:Times New Roman,serif;color:#000;text-align:center;">');
+      w.document.write('<div style="border:3px double #000;padding:44px;min-height:680px;display:flex;flex-direction:column;justify-content:space-between;">');
+      w.document.write('<div><h2 style="margin:0;letter-spacing:1px;">DEPARTMENT OF COMPUTER SCIENCE</h2><p style="margin:6px 0 0;font-size:14px;">FACULTY OF SCIENCE</p></div>');
+      w.document.write('<div><p style="font-size:15px;font-weight:bold;text-transform:uppercase;">COURSE: ' + course + '</p><h1 style="font-size:24px;margin:24px 0;line-height:1.4;text-transform:uppercase;">' + topic + '</h1></div>');
+      w.document.write('<div style="text-align:left;max-width:420px;margin:0 auto;font-size:16px;line-height:1.9;">');
+      w.document.write('<div><strong>SUBMITTED BY:</strong> ' + stu + '</div>');
+      w.document.write('<div><strong>MATRIC NUMBER:</strong> ' + matric + '</div>');
+      w.document.write('<div><strong>DATE:</strong> December 2026</div>');
+      w.document.write('</div>');
+      w.document.write('<div style="font-size:11px;color:#555;font-family:Arial,sans-serif;">Formatted instantly via Isco Smart Campus Bio-Link (\u20A65k Student Edition)</div>');
       w.document.write('</div></body></html>');
       w.document.close();
       w.print();
