@@ -76,7 +76,10 @@
 
             <div class="field-group">
               <label for="pkgSelect">Preferred Package</label>
-              <select id="pkgSelect" class="select" onchange="updateDepositBanner()">
+                            <select id="pkgSelect" class="select" onchange="updateDepositBanner()">
+                <option value="Smart Event RSVP Pass (NGN 25,000)">Smart Event RSVP &amp; Pass &mdash; &#8358;25,000 (24-Hr Express)</option>
+                <option value="Smart Digital Business Card (NGN 25,000)">Smart Digital Business Card &mdash; &#8358;25,000 (24-Hr Express)</option>
+                <option value="Interactive CV PDF Resume (NGN 25,000)">Interactive CV + PDF Resume &mdash; &#8358;25,000 (24-Hr Express)</option>
                 <option value="Starter Bio-Link (NGN 45,000)">Starter Bio-Link &mdash; &#8358;45,000 (24-Hr Delivery)</option>
                 <option value="Pro Quote + Auto-PDF (NGN 75,000)" selected>Pro Quote + Auto-PDF &mdash; &#8358;75,000 (Most Popular)</option>
                 <option value="Brand Site + Order App (NGN 130,000)">Brand Site + Order App &mdash; &#8358;130,000 (Full Studio)</option>
@@ -146,11 +149,13 @@
   </footer>
 
   <script>
-    function updateDepositBanner() {
+        function updateDepositBanner() {
       var select = document.getElementById("pkgSelect");
       var banner = document.getElementById("depositBanner");
       var val = select.value;
-      if (val.indexOf("45,000") !== -1) {
+      if (val.indexOf("25,000") !== -1) {
+        banner.innerHTML = "Selected: " + val.replace(" (NGN 25,000)", "") + " &bull; 70% Deposit: &#8358;17,500 (Balance &#8358;7,500 on preview)";
+      } else if (val.indexOf("45,000") !== -1) {
         banner.innerHTML = "Selected: Starter Bio-Link &bull; 70% Deposit: &#8358;31,500 (Balance &#8358;13,500 on preview)";
       } else if (val.indexOf("130,000") !== -1) {
         banner.innerHTML = "Selected: Brand Site + Order App &bull; 70% Deposit: &#8358;91,000 (Balance &#8358;39,000 on preview)";
@@ -166,7 +171,10 @@
       var select = document.getElementById("pkgSelect");
       for (var i = 0; i < select.options.length; i++) {
         var optVal = select.options.item(i).value.toLowerCase();
-        if ((pkg.indexOf("starter") !== -1 && optVal.indexOf("starter") !== -1) ||
+        if ((pkg.indexOf("event") !== -1 && optVal.indexOf("event") !== -1) ||
+            (pkg.indexOf("digital") !== -1 && optVal.indexOf("digital") !== -1) ||
+            (pkg.indexOf("cv") !== -1 && optVal.indexOf("cv") !== -1) ||
+            (pkg.indexOf("starter") !== -1 && optVal.indexOf("starter") !== -1) ||
             (pkg.indexOf("pro") !== -1 && optVal.indexOf("pro") !== -1) ||
             (pkg.indexOf("brand") !== -1 && optVal.indexOf("brand") !== -1)) {
           select.selectedIndex = i;
