@@ -130,7 +130,6 @@
       </div>
     </div>
   </footer>
-
   <script>
     function switchTab(id, btn) {
       document.querySelectorAll('.demo-panel').forEach(function(p) { p.classList.remove('active'); });
@@ -140,7 +139,7 @@
     }
     function updateEventTotal() {
       var qty = parseInt(document.getElementById('asoQty').value) || 0;
-      document.getElementById('evTotal').textContent = '₦' + (qty * 35000).toLocaleString('en-NG');
+      document.getElementById('evTotal').textContent = '\u20A6' + (qty * 35000).toLocaleString('en-NG');
     }
     function copyText(txt, btn) {
       navigator.clipboard.writeText(txt);
@@ -150,7 +149,7 @@
     function downloadVCard() {
       var name = document.getElementById('cardNamePreview').textContent;
       var role = document.getElementById('cardRolePreview').textContent;
-      var vcf = "BEGIN:VCARD\nVERSION:3.0\nFN:" + name + "\nTITLE:" + role + "\nTEL;TYPE=CELL:+2348000000000\nEND:VCARD";
+      var vcf = "BEGIN:VCARD\nVERSION:3.0\nFN:" + name + "\nTITLE:" + role + "\nTEL;TYPE=CELL:+2349157679631\nEND:VCARD";
       var blob = new Blob([vcf], { type: "text/vcard" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -162,7 +161,7 @@
       var guest = document.getElementById('evGuestName').value || "VIP Guest";
       var passId = Math.floor(1000 + Math.random() * 9000);
       var w = window.open('', '_blank', 'width=420,height=520');
-      w.document.write('<html><body style="font-family:Arial,sans-serif;text-align:center;padding:30px;border:4px solid #0b1120;"><p style="letter-spacing:2px;font-weight:bold;color:#d97706;">OFFICIAL VIP GATE PASS</p><h2>' + ev + '</h2><p style="font-size:18px;">Admit: <strong>' + guest + '</strong></p><p style="font-family:monospace;font-size:16px;background:#f1f5f9;padding:8px;">Pass ID: #ISCO-' + passId + '</p><p style="font-size:12px;color:#64748b;margin-top:20px;">Powered by Isco Branding Studio</p></body></html>');
+      w.document.write('<div style="font-family:Arial,sans-serif;text-align:center;padding:30px;border:4px solid #0b1120;"><p style="letter-spacing:2px;font-weight:bold;color:#d97706;">OFFICIAL VIP GATE PASS</p><h2>' + ev + '</h2><p style="font-size:18px;">Admit: <strong>' + guest + '</strong></p><p style="background:#f1f5f9;padding:8px;">Pass ID: #ISCO-' + passId + '</p><small>Powered by Isco Branding Studio</small></div>');
       w.document.close();
       w.print();
     }
@@ -170,7 +169,7 @@
       var name = document.getElementById('cvNamePreview').textContent;
       var title = document.getElementById('cvTitlePreview').textContent;
       var w = window.open('', '_blank', 'width=650,height=750');
-      w.document.write('<html><body style="font-family:Arial,sans-serif;padding:40px;line-height:1.6;"><h1 style="margin-bottom:4px;">' + name + '</h1><p style="color:#059669;font-weight:bold;margin-top:0;">' + title + '</p><hr><p><strong>Summary:</strong> Results-driven professional delivering high-impact digital and brand solutions across Nigeria.</p><p><strong>Experience:</strong> Senior Specialist (2022 - Present) &bull; Led key client launches and digital growth initiatives.</p><p style="font-size:12px;color:#64748b;margin-top:30px;">Generated via Isco Smart CV Web App</p></body></html>');
+      w.document.write('<div style="font-family:Arial,sans-serif;padding:40px;line-height:1.6;"><h1 style="margin-bottom:4px;">' + name + '</h1><p style="color:#059669;font-weight:bold;margin-top:0;">' + title + '</p><hr><p><strong>Summary:</strong> Results-driven professional delivering high-impact digital and brand solutions across Nigeria.</p><p><strong>Experience:</strong> Senior Specialist (2022 - Present) &bull; Led key client launches and digital growth initiatives.</p><small>Generated via Isco Smart CV Web App</small></div>');
       w.document.close();
       w.print();
     }
