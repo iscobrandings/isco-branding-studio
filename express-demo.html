@@ -108,6 +108,7 @@
           <button class="tab-btn active" onclick="switchTab('event', this)">1. Owambe &amp; Event Pass</button>
           <button class="tab-btn" onclick="switchTab('card', this)">2. Smart Digital Card</button>
           <button class="tab-btn" onclick="switchTab('cv', this)">3. Executive PDF CV</button>
+          <button class="tab-btn" onclick="switchTab('aza', this)" style="border-color: #f59e0b;">4. &#8358;10k Smart Aza Link 🔥</button>
         </div>
       </div>
     </section>
@@ -192,6 +193,44 @@
               <a href="contact.html?pkg=Smart+Digital+Business+Card+(NGN+25,000)" class="btn btn-secondary" style="width: 100%; text-align: center;">Order My Digital Card (&#8358;25,000) &rarr;</a>
             </div>
           </div>
+          
+          <!-- TAB 4: NGN 10,000 SMART AZA & INSTANT RECEIPT LINK (AWOOF OFFER) -->
+          <div id="panel-aza" class="demo-panel">
+            <div class="preview-banner" style="background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); border: 2px solid #f59e0b; text-align: left;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span style="background: #f59e0b; color: #000; font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 99px;">VERIFIED PAYMENT LINK</span>
+                <span style="font-size: 0.78rem; color: #34d399; font-weight: 700;">&#8358;0 Fees</span>
+              </div>
+              <div style="font-size: 0.78rem; opacity: 0.75; text-transform: uppercase;">Account Name</div>
+              <div id="azaNamePreview" style="font-size: 1.15rem; font-weight: 800; margin-bottom: 10px;">Kemi Glow Ventures</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.35); padding: 10px 12px; border-radius: 10px; border: 1px dashed rgba(245,158,11,0.5);">
+                <div>
+                  <div id="azaBankPreview" style="font-size: 0.75rem; color: #fbbf24; font-weight: 700;">GTBank (Guaranty Trust)</div>
+                  <div id="azaNumPreview" style="font-size: 1.25rem; font-family: monospace; font-weight: 800; letter-spacing: 1px;">0123456789</div>
+                </div>
+                <button class="mini-btn" style="background: #f59e0b; color: #000;" onclick="copyText(document.getElementById('azaNumPreview').textContent, this)">Copy Aza</button>
+              </div>
+            </div>
+
+            <label class="field-lbl">Customize Your Aza Card</label>
+            <input type="text" class="demo-input" placeholder="Your Name / Brand (e.g. Musa Logistics)" oninput="document.getElementById('azaNamePreview').textContent = this.value || 'Kemi Glow Ventures'">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <input type="text" class="demo-input" placeholder="Bank (e.g. OPay / Access)" oninput="document.getElementById('azaBankPreview').textContent = this.value || 'GTBank (Guaranty Trust)'">
+              <input type="text" class="demo-input" maxlength="10" placeholder="10-Digit Account No." oninput="document.getElementById('azaNumPreview').textContent = this.value || '0123456789'">
+            </div>
+
+            <label class="field-lbl">Sender Transfer Details (What Your Payer Fills)</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <input type="number" id="azaAmount" class="demo-input" value="15000" placeholder="Amount (NGN)">
+              <input type="text" id="azaPurpose" class="demo-input" value="Order Payment" placeholder="Purpose (e.g. Delivery)">
+            </div>
+
+            <div class="action-stack">
+              <button class="btn btn-primary" style="width: 100%;" onclick="printAzaReceipt()">Generate Instant Branded PDF Receipt</button>
+              <a href="contact.html?pkg=Smart+Aza+Receipt+Link+(NGN+10,000)" class="btn btn-secondary" style="width: 100%; text-align: center;">Grab &#8358;10k Awoof Link Now &rarr;</a>
+            </div>
+          </div>
+
           <!-- TAB 3: EXECUTIVE INTERACTIVE CV + PDF RESUME -->
           <div id="panel-cv" class="demo-panel">
             <div class="preview-banner banner-slate">
@@ -248,6 +287,30 @@
   </footer>
 
   <script>
+        function printAzaReceipt() {
+      var acctName = document.getElementById('azaNamePreview').textContent;
+      var bank = document.getElementById('azaBankPreview').textContent;
+      var num = document.getElementById('azaNumPreview').textContent;
+      var amt = parseFloat(document.getElementById('azaAmount').value) || 15000;
+      var purpose = document.getElementById('azaPurpose').value || "Order Payment";
+      var ref = "AZA-" + Math.floor(100000 + Math.random() * 900000);
+      var w = window.open('', '_blank', 'width=460,height=620');
+      w.document.write('<html><body style="margin:0;padding:24px;background:#0b1120;font-family:Arial,sans-serif;color:#f8fafc;">');
+      w.document.write('<div style="border:2px solid #10b981;border-radius:16px;padding:26px;background:#111827;text-align:center;">');
+      w.document.write('<div style="display:inline-block;background:#10b981;color:#000;font-weight:800;font-size:11px;padding:4px 12px;border-radius:99px;">PAYMENT ADVICE &amp; RECEIPT</div>');
+      w.document.write('<h2 style="margin:14px 0 4px;color:#34d399;">\u20A6' + amt.toLocaleString('en-NG') + '</h2>');
+      w.document.write('<div style="font-size:13px;color:#94a3b8;margin-bottom:16px;">Purpose: <strong>' + purpose + '</strong></div>');
+      w.document.write('<div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:14px;text-align:left;font-size:13px;line-height:1.7;">');
+      w.document.write('<div><strong>Beneficiary:</strong> ' + acctName + '</div>');
+      w.document.write('<div><strong>Bank:</strong> ' + bank + '</div>');
+      w.document.write('<div><strong>Account No:</strong> ' + num + '</div>');
+      w.document.write('<div><strong>Reference:</strong> ' + ref + '</div>');
+      w.document.write('</div>');
+      w.document.write('<p style="font-size:11px;color:#64748b;margin-top:18px;">Get your own Smart Aza Link for \u20A610k &mdash; Isco Branding Studio</p>');
+      w.document.write('</div></body></html>');
+      w.document.close();
+      w.print();
+    }
     function switchTab(id, btn) {
       document.querySelectorAll('.demo-panel').forEach(function(p) { p.classList.remove('active'); });
       document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });

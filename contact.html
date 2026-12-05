@@ -76,7 +76,8 @@
 
             <div class="field-group">
               <label for="pkgSelect">Preferred Package</label>
-                            <select id="pkgSelect" class="select" onchange="updateDepositBanner()">
+                                          <select id="pkgSelect" class="select" onchange="updateDepositBanner()">
+                <option value="Smart Aza Receipt Link (NGN 10,000)">Smart Aza &amp; Receipt Link &mdash; &#8358;10,000 (Awoof Starter)</option>
                 <option value="Smart Event RSVP Pass (NGN 25,000)">Smart Event RSVP &amp; Pass &mdash; &#8358;25,000 (24-Hr Express)</option>
                 <option value="Smart Digital Business Card (NGN 25,000)">Smart Digital Business Card &mdash; &#8358;25,000 (24-Hr Express)</option>
                 <option value="Interactive CV PDF Resume (NGN 25,000)">Interactive CV + PDF Resume &mdash; &#8358;25,000 (24-Hr Express)</option>
@@ -149,11 +150,11 @@
   </footer>
 
   <script>
-        function updateDepositBanner() {
+            function updateDepositBanner() {
       var select = document.getElementById("pkgSelect");
       var banner = document.getElementById("depositBanner");
       var val = select.value;
-      if (val.indexOf("25,000") !== -1) {
+      if (val.indexOf("10,000") !== -1) { banner.innerHTML = "Selected: Smart Aza &amp; Receipt Link (Awoof Offer) &bull; One-Time Total: &#8358;10,000 (12-24 Hr Delivery)"; } else if (val.indexOf("25,000") !== -1) {
         banner.innerHTML = "Selected: " + val.replace(" (NGN 25,000)", "") + " &bull; 70% Deposit: &#8358;17,500 (Balance &#8358;7,500 on preview)";
       } else if (val.indexOf("45,000") !== -1) {
         banner.innerHTML = "Selected: Starter Bio-Link &bull; 70% Deposit: &#8358;31,500 (Balance &#8358;13,500 on preview)";
@@ -171,7 +172,7 @@
       var select = document.getElementById("pkgSelect");
       for (var i = 0; i < select.options.length; i++) {
         var optVal = select.options.item(i).value.toLowerCase();
-        if ((pkg.indexOf("event") !== -1 && optVal.indexOf("event") !== -1) ||
+        if ((pkg.indexOf("aza") !== -1 && optVal.indexOf("aza") !== -1) || (pkg.indexOf("event") !== -1 && optVal.indexOf("event") !== -1) ||
             (pkg.indexOf("digital") !== -1 && optVal.indexOf("digital") !== -1) ||
             (pkg.indexOf("cv") !== -1 && optVal.indexOf("cv") !== -1) ||
             (pkg.indexOf("starter") !== -1 && optVal.indexOf("starter") !== -1) ||
