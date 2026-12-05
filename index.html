@@ -86,8 +86,10 @@
     }
     .floating-cta:hover { transform: translateY(-2px); }
   </style>
+  <link rel="icon" type="image/png" href="image/logo.png">
 </head>
 <body>
+  <header class="site-header"><a href="index.html"><img src="image/logo.png" alt="Site Logo" class="site-logo"></a></header>
 
   <header class="site-header">
     <div class="container nav-bar">
@@ -273,10 +275,13 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <strong style="color: var(--text-main);">Isco Branding Studio</strong>
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+          <img src="image/logo.png" alt="Isco Branding Studio Logo" style="height: 32px; width: auto; display: block;">
+          <strong style="color: var(--text-main);">Isco Branding Studio</strong>
+        </div>
         <p style="margin-top: 6px;">Independent Creative & Digital Studio • Lagos, Nigeria</p>
         <p style="margin-top: 4px;">Instagram: @iscobranding.studio • Email: iscobrandings@gmail.com</p>
       </div>
@@ -301,6 +306,5 @@
     }
     calcIscoRoi();
   </script>
-
 </body>
 </html>
