@@ -271,7 +271,7 @@
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = name.replace(/\s+/g, "_") + "_Contact.vcf";
-      a.click();
+      a.click(); alert("Contact card (.vcf) downloaded! Tap the file in your Downloads or open in Chrome/Safari to save directly to your phone contacts.");
     }
     function printGatePass() {
       var ev = document.getElementById('evTitlePreview').textContent;
