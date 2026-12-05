@@ -3,22 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>₦25k Express Apps Live Demo — Isco Branding Studio</title>
+  <title>&#8358;25k Express Apps Live Demo &mdash; Isco Branding Studio</title>
+  <meta name="description" content="Test Isco Branding Studio's &#8358;25,000 Smart Event RSVP, Digital Business Card, and Executive PDF CV web apps live on mobile." />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/png" href="image/logo.png">
   <style>
     html, body { max-width: 100%; overflow-x: hidden; }
     .tab-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 24px 0; }
-    .tab-btn { padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); color: inherit; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
-    .tab-btn.active { background: #f59e0b; color: #000000; border-color: #f59e0b; }
-    .phone-frame { max-width: 440px; margin: 0 auto; background: #0f172a; border: 2px solid rgba(245, 158, 11, 0.35); border-radius: 24px; padding: 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.45); }
+    .tab-btn {
+      padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.04); color: inherit; font-weight: 700; cursor: pointer; font-size: 0.94rem;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active { background: #f59e0b; color: #000000; border-color: #f59e0b; box-shadow: 0 6px 20px rgba(245,158,11,0.3); }
+
+    /* Realistic Mobile Bezel */
+    .phone-frame {
+      max-width: 440px; margin: 0 auto; background: linear-gradient(165deg, #0b1120 0%, #111827 100%);
+      border: 3px solid rgba(245, 158, 11, 0.45); border-radius: 32px;
+      padding: 24px; box-shadow: 0 25px 60px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.06);
+      position: relative;
+    }
+    .phone-notch {
+      width: 90px; height: 6px; background: rgba(255,255,255,0.15);
+      border-radius: 999px; margin: 0 auto 18px;
+    }
     .demo-panel { display: none; }
     .demo-panel.active { display: block; }
-    .demo-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: rgba(0,0,0,0.3); color: #fff; font-size: 0.95rem; margin-bottom: 12px; box-sizing: border-box; }
-    .demo-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: rgba(255,255,255,0.04); border-radius: 10px; margin-bottom: 10px; }
-    .copy-pill { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin: 14px 0; font-size: 0.9rem; }
-    .mini-btn { background: #10b981; color: #000; border: none; padding: 7px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+
+    /* Branded Live Preview Cards Inside Phone */
+    .preview-banner {
+      border-radius: 16px; padding: 18px; margin-bottom: 16px; position: relative; overflow: hidden;
+    }
+    .banner-gold {
+      background: linear-gradient(135deg, rgba(245,158,11,0.22) 0%, rgba(180,83,9,0.12) 100%);
+      border: 1px solid rgba(245,158,11,0.45); text-align: center;
+    }
+    .banner-emerald {
+      background: linear-gradient(135deg, rgba(16,185,129,0.2) 0%, rgba(6,78,59,0.2) 100%);
+      border: 1px solid rgba(16,185,129,0.4); text-align: center;
+    }
+    .banner-slate {
+      background: linear-gradient(135deg, rgba(59,130,246,0.18) 0%, rgba(15,23,42,0.5) 100%);
+      border: 1px solid rgba(96,165,250,0.35);
+    }
+
+    .field-lbl { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.75; margin-bottom: 4px; }
+    .demo-input {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.35);
+      color: #fff; font-size: 0.92rem; margin-bottom: 11px; box-sizing: border-box;
+    }
+    .demo-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 14px; background: rgba(255,255,255,0.04); border-radius: 10px; margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .copy-pill {
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between;
+      align-items: center; margin: 12px 0; font-size: 0.88rem;
+    }
+    .mini-btn {
+      background: #10b981; color: #000; border: none; padding: 7px 13px;
+      border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 0.82rem;
+    }
     .action-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; justify-content: center; }
+    .chip { background: rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; }
   </style>
 </head>
 <body>
@@ -28,85 +80,142 @@
         <img src="image/logo.png" alt="Isco Branding Studio" style="height: 38px; width: 38px; border-radius: 50%; object-fit: cover; display: block;">
         <span>Isco Branding Studio</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html">Home</a>
         <a href="services.html">Packages</a>
         <a href="demo.html">Business Demo</a>
-        <a href="express-demo.html" class="active">₦25k Express Demo</a>
+        <a href="express-demo.html" class="active">&#8358;25k Express Demo</a>
         <a href="contact.html" class="btn btn-primary btn-sm">Book 24-Hr Slot</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero" style="padding-bottom: 16px;">
+    <section class="hero" style="padding-bottom: 14px;">
       <div class="container" style="text-align: center;">
-        <div class="badge">₦25,000 Flat • 24-Hour Build • ₦0 Monthly Hosting</div>
-        <h1>Test Our <span>₦25k Express Apps</span> Live</h1>
+        <div class="badge">&#8358;25,000 Flat &bull; 24-Hour Custom Build &bull; &#8358;0 Monthly Hosting</div>
+        <h1>Test Our <span>&#8358;25k Express Apps</span> Live</h1>
+        <p class="lead" style="margin: 0 auto;">Customize any field below and click download to preview the exact branded PDF Pass, Contact Card, or Resume your audience receives.</p>
+
         <div class="tab-bar">
-          <button class="tab-btn active" onclick="switchTab('event', this)">1. Event RSVP &amp; Pass</button>
-          <button class="tab-btn" onclick="switchTab('card', this)">2. Digital Card</button>
-          <button class="tab-btn" onclick="switchTab('cv', this)">3. Smart PDF CV</button>
+          <button class="tab-btn active" onclick="switchTab('event', this)">1. Owambe &amp; Event Pass</button>
+          <button class="tab-btn" onclick="switchTab('card', this)">2. Smart Digital Card</button>
+          <button class="tab-btn" onclick="switchTab('cv', this)">3. Executive PDF CV</button>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 10px;">
+    <section class="section" style="padding-top: 8px;">
       <div class="container">
         <div class="phone-frame">
+          <div class="phone-notch"></div>
 
+          <!-- TAB 1: LUXURY OWAMBE & EVENT RSVP + GATE PASS -->
           <div id="panel-event" class="demo-panel active">
-            <h3 id="evTitlePreview" style="text-align:center; margin-bottom:12px;">Tunde &amp; Amaka 2026</h3>
-            <input type="text" class="demo-input" placeholder="Type event name (e.g. Chioma @ 30)" oninput="document.getElementById('evTitlePreview').textContent = this.value || 'Tunde & Amaka 2026'">
-            <input type="text" class="demo-input" id="evGuestName" placeholder="Guest Full Name (e.g. Chinedu Okafor)">
-            <div class="demo-row">
-              <span>Aso-Ebi Set (₦35,000)</span>
-              <input type="number" id="asoQty" value="1" min="0" max="10" style="width: 60px; padding: 6px; border-radius: 6px; text-align: center;" onchange="updateEventTotal()">
+            <div class="preview-banner banner-gold">
+              <div style="font-size: 0.72rem; letter-spacing: 0.12em; color: #fbbf24; font-weight: 700;">OFFICIAL CELEBRATION PORTAL</div>
+              <h3 id="evTitlePreview" style="margin: 6px 0 4px; font-size: 1.35rem;">Tunde &amp; Amaka 2026</h3>
+              <div id="evVenuePreview" style="font-size: 0.84rem; opacity: 0.88;">Landmark Centre, Victoria Island, Lagos</div>
+              <div class="chip-row">
+                <span class="chip" id="evDatePreview">Dec 20, 2026 &bull; 2:00 PM</span>
+                <span class="chip" style="color: #fbbf24;">Dress Code: Emerald &amp; Gold</span>
+              </div>
             </div>
+
+            <label class="field-lbl">Customize Event Title &amp; Venue</label>
+            <input type="text" class="demo-input" placeholder="Event Title (e.g. Chioma's 30th Soiree)" oninput="document.getElementById('evTitlePreview').textContent = this.value || 'Tunde & Amaka 2026'">
+            <input type="text" class="demo-input" placeholder="Venue & City (e.g. Transcorp Hilton, Abuja)" oninput="document.getElementById('evVenuePreview').textContent = this.value || 'Landmark Centre, Victoria Island, Lagos'">
+
+            <label class="field-lbl">Guest Details &amp; Aso-Ebi Selection</label>
+            <input type="text" class="demo-input" id="evGuestName" placeholder="Guest Full Name (e.g. Chief Chinedu Okafor)">
+
             <div class="demo-row">
-              <strong>Total:</strong>
-              <strong id="evTotal" style="color: #34d399;">₦35,000</strong>
+              <div>
+                <strong>VIP Aso-Ebi Lace + Gele</strong>
+                <div style="font-size: 0.8rem; opacity: 0.75;">&#8358;35,000 per complete set</div>
+              </div>
+              <input type="number" id="asoQty" value="1" min="0" max="10" style="width: 58px; padding: 6px; border-radius: 8px; text-align: center; font-weight: 700;" onchange="updateEventTotal()">
             </div>
+
+            <div class="demo-row">
+              <span><strong>Aso-Ebi / Table Total:</strong></span>
+              <strong id="evTotal" style="color: #34d399; font-size: 1.15rem;">&#8358;35,000</strong>
+            </div>
+
             <div class="copy-pill">
-              <div><small>GTBank Gift Account</small><br><strong>0123456789 • Tunde &amp; Amaka</strong></div>
+              <div>
+                <div style="font-size: 0.75rem; opacity: 0.8;">Gift &amp; Aso-Ebi Account (GTBank)</div>
+                <strong>0123456789 &bull; Tunde &amp; Amaka</strong>
+              </div>
               <button class="mini-btn" onclick="copyText('0123456789', this)">Copy</button>
             </div>
+
             <div class="action-stack">
-              <button class="btn btn-primary" style="width:100%;" onclick="printGatePass()">Download PDF Gate Pass</button>
-              <a href="contact.html?pkg=Smart+Event+RSVP+Pass+(NGN+25,000)" class="btn btn-secondary" style="width:100%; text-align:center;">Order Event App (₦25,000) →</a>
+              <button class="btn btn-primary" style="width: 100%;" onclick="printGatePass()">Preview &amp; Download VIP PDF Gate Pass</button>
+              <a href="contact.html?pkg=Smart+Event+RSVP+Pass+(NGN+25,000)" class="btn btn-secondary" style="width: 100%; text-align: center;">Order Custom Event App (&#8358;25,000) &rarr;</a>
             </div>
           </div>
 
+          <!-- TAB 2: SMART DIGITAL BUSINESS CARD -->
           <div id="panel-card" class="demo-panel">
-            <div style="text-align:center; margin-bottom:12px;">
-              <img src="image/logo.png" alt="Avatar" style="width:60px; height:60px; border-radius:50%; object-fit:cover; border:2px solid #f59e0b;">
-              <h3 id="cardNamePreview" style="margin:6px 0 2px;">Adebayo Collins</h3>
-              <p id="cardRolePreview" style="font-size:0.88rem; color:#fbbf24; margin:0;">Luxury Realtor • Lekki &amp; Ikoyi</p>
+            <div class="preview-banner banner-emerald">
+              <img src="image/logo.png" alt="Profile" style="width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 3px solid #10b981; margin-bottom: 8px;">
+              <h3 id="cardNamePreview" style="margin: 2px 0; font-size: 1.25rem;">Adebayo Collins</h3>
+              <div id="cardRolePreview" style="font-size: 0.88rem; color: #34d399; font-weight: 700;">Luxury Property Advisor &bull; Lekki &amp; Ikoyi</div>
+              <div id="cardPhonePreview" style="font-size: 0.82rem; opacity: 0.8; margin-top: 4px;">+234 915 767 9631 &bull; Lagos, Nigeria</div>
+              <div class="chip-row">
+                <span class="chip">Verified Consultant</span>
+                <span class="chip">Instant WhatsApp</span>
+              </div>
             </div>
-            <input type="text" class="demo-input" placeholder="Type your name" oninput="document.getElementById('cardNamePreview').textContent = this.value || 'Adebayo Collins'">
-            <input type="text" class="demo-input" placeholder="Type your profession" oninput="document.getElementById('cardRolePreview').textContent = this.value || 'Luxury Realtor • Lekki & Ikoyi'">
+
+            <label class="field-lbl">Personalize Your Digital Card</label>
+            <input type="text" class="demo-input" placeholder="Your Full Name (e.g. Dr. Amaka Eze)" oninput="document.getElementById('cardNamePreview').textContent = this.value || 'Adebayo Collins'">
+            <input type="text" class="demo-input" placeholder="Profession & City (e.g. Lead Architect • Abuja)" oninput="document.getElementById('cardRolePreview').textContent = this.value || 'Luxury Property Advisor • Lekki & Ikoyi'">
             <div class="copy-pill">
-              <div><small>Access Bank Account</small><br><strong>0098765432 • Adebayo Collins</strong></div>
+              <div>
+                <div style="font-size: 0.75rem; opacity: 0.8;">1-Tap Payment / Retainer Account</div>
+                <strong>0098765432 &bull; Access Bank</strong>
+              </div>
               <button class="mini-btn" onclick="copyText('0098765432', this)">Copy</button>
             </div>
+
             <div class="action-stack">
-              <button class="btn btn-primary" style="width:100%;" onclick="downloadVCard()">1-Tap Save Contact (.vcf)</button>
-              <a href="contact.html?pkg=Smart+Digital+Business+Card+(NGN+25,000)" class="btn btn-secondary" style="width:100%; text-align:center;">Order Digital Card (₦25,000) →</a>
+              <button class="btn btn-primary" style="width: 100%;" onclick="downloadVCard()">1-Tap Save Contact to Phonebook (.vcf)</button>
+              <a href="contact.html?pkg=Smart+Digital+Business+Card+(NGN+25,000)" class="btn btn-secondary" style="width: 100%; text-align: center;">Order My Digital Card (&#8358;25,000) &rarr;</a>
             </div>
           </div>
+          <!-- TAB 3: EXECUTIVE INTERACTIVE CV + PDF RESUME -->
           <div id="panel-cv" class="demo-panel">
-            <h3 id="cvNamePreview" style="margin: 4px 0;">Zainab Ibrahim</h3>
-            <p id="cvTitlePreview" style="font-size: 0.88rem; color: #34d399; margin-bottom: 12px;">Product Designer &amp; Brand Strategist • Abuja</p>
-            <input type="text" class="demo-input" placeholder="Your Full Name" oninput="document.getElementById('cvNamePreview').textContent = this.value || 'Zainab Ibrahim'">
-            <input type="text" class="demo-input" placeholder="Target Job Title & City" oninput="document.getElementById('cvTitlePreview').textContent = this.value || 'Product Designer & Brand Strategist • Abuja'">
-            <div class="demo-row" style="flex-direction: column; align-items: flex-start; gap: 4px;">
-              <strong>Core Highlights</strong>
-              <span style="font-size: 0.85rem; opacity: 0.85;">• 4+ Years Experience across Fintech &amp; Brands</span>
-              <span style="font-size: 0.85rem; opacity: 0.85;">• Shipped 20+ mobile-first client projects</span>
+            <div class="preview-banner banner-slate">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <div style="font-size: 0.72rem; letter-spacing: 0.1em; color: #60a5fa; font-weight: 700;">EXECUTIVE BIO &amp; CV</div>
+                  <h3 id="cvNamePreview" style="margin: 4px 0 2px; font-size: 1.25rem;">Zainab Ibrahim</h3>
+                  <div id="cvTitlePreview" style="font-size: 0.86rem; color: #34d399; font-weight: 600;">Senior Product Designer &bull; Abuja, NG</div>
+                </div>
+                <img src="image/logo.png" alt="Logo" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">
+              </div>
+              <div class="chip-row" style="justify-content: flex-start; margin-top: 10px;">
+                <span class="chip">UI/UX Systems</span>
+                <span class="chip">Brand Strategy</span>
+                <span class="chip">Available Immediately</span>
+              </div>
             </div>
+
+            <label class="field-lbl">Personalize Candidate Profile</label>
+            <input type="text" class="demo-input" placeholder="Candidate Full Name (e.g. Chidi Nwachukwu)" oninput="document.getElementById('cvNamePreview').textContent = this.value || 'Zainab Ibrahim'">
+            <input type="text" class="demo-input" placeholder="Target Role & City (e.g. Data Analyst • Lagos)" oninput="document.getElementById('cvTitlePreview').textContent = this.value || 'Senior Product Designer • Abuja, NG'">
+
+            <div class="demo-row" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+              <strong>Key Career Highlights</strong>
+              <span style="font-size: 0.83rem; opacity: 0.85;">&bull; 5+ Years leading digital products across West Africa</span>
+              <span style="font-size: 0.83rem; opacity: 0.85;">&bull; Increased client mobile checkout conversions by 48%</span>
+            </div>
+
             <div class="action-stack">
-              <button class="btn btn-primary" style="width: 100%;" onclick="printResume()">1-Click Generate PDF CV</button>
-              <a href="contact.html?pkg=Interactive+CV+PDF+Resume+(NGN+25,000)" class="btn btn-secondary" style="width: 100%; text-align: center;">Order Smart CV (₦25,000) →</a>
+              <button class="btn btn-primary" style="width: 100%;" onclick="printResume()">1-Click Generate Executive PDF Resume</button>
+              <a href="contact.html?pkg=Interactive+CV+PDF+Resume+(NGN+25,000)" class="btn btn-secondary" style="width: 100%; text-align: center;">Order Smart CV Link (&#8358;25,000) &rarr;</a>
             </div>
           </div>
 
@@ -119,8 +228,8 @@
     <div class="container footer-grid">
       <div>
         <strong style="color: var(--text-main);">Isco Branding Studio</strong>
-        <p style="margin-top: 6px;">Independent Creative &amp; Digital Studio • Lagos, Nigeria</p>
-        <p style="margin-top: 4px;">Instagram: <a href="https://instagram.com" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">@iscobranding.studio</a> • Email: iscobrandings@gmail.com</p>
+        <p style="margin-top: 6px;">Independent Creative &amp; Digital Studio &bull; Lagos, Nigeria</p>
+        <p style="margin-top: 4px;">Instagram: <a href="https://instagram.com" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">@iscobranding.studio</a> &bull; Email: iscobrandings@gmail.com</p>
       </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
@@ -130,6 +239,7 @@
       </div>
     </div>
   </footer>
+
   <script>
     function switchTab(id, btn) {
       document.querySelectorAll('.demo-panel').forEach(function(p) { p.classList.remove('active'); });
@@ -149,27 +259,53 @@
     function downloadVCard() {
       var name = document.getElementById('cardNamePreview').textContent;
       var role = document.getElementById('cardRolePreview').textContent;
-      var vcf = "BEGIN:VCARD\nVERSION:3.0\nFN:" + name + "\nTITLE:" + role + "\nTEL;TYPE=CELL:+2349157679631\nEND:VCARD";
+      var vcf = "BEGIN:VCARD\nVERSION:3.0\nFN:" + name + "\nORG:Verified Consultant\nTITLE:" + role + "\nTEL;TYPE=CELL:+2349157679631\nNOTE:Saved via Isco Smart Digital Card\nEND:VCARD";
       var blob = new Blob([vcf], { type: "text/vcard" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = name.replace(/\s+/g, "_") + ".vcf";
+      a.download = name.replace(/\s+/g, "_") + "_Contact.vcf";
       a.click();
     }
     function printGatePass() {
       var ev = document.getElementById('evTitlePreview').textContent;
-      var guest = document.getElementById('evGuestName').value || "VIP Guest";
-      var passId = Math.floor(1000 + Math.random() * 9000);
-      var w = window.open('', '_blank', 'width=420,height=520');
-      w.document.write('<div style="font-family:Arial,sans-serif;text-align:center;padding:30px;border:4px solid #0b1120;"><p style="letter-spacing:2px;font-weight:bold;color:#d97706;">OFFICIAL VIP GATE PASS</p><h2>' + ev + '</h2><p style="font-size:18px;">Admit: <strong>' + guest + '</strong></p><p style="background:#f1f5f9;padding:8px;">Pass ID: #ISCO-' + passId + '</p><small>Powered by Isco Branding Studio</small></div>');
+      var venue = document.getElementById('evVenuePreview').textContent;
+      var guest = document.getElementById('evGuestName').value || "VIP Honored Guest";
+      var qty = document.getElementById('asoQty').value || "1";
+      var passId = "ISCO-" + Math.floor(100000 + Math.random() * 900000);
+      var w = window.open('', '_blank', 'width=480,height=640');
+      w.document.write('<html><body style="margin:0;padding:24px;background:#0b1120;font-family:Arial,sans-serif;color:#f8fafc;">');
+      w.document.write('<div style="border:3px solid #f59e0b;border-radius:18px;padding:28px;text-align:center;background:#111827;">');
+      w.document.write('<div style="display:inline-block;background:#f59e0b;color:#000;font-weight:800;font-size:11px;padding:5px 14px;border-radius:99px;letter-spacing:1.5px;">OFFICIAL VIP ACCESS PASS</div>');
+      w.document.write('<h1 style="margin:16px 0 6px;font-size:26px;color:#fbbf24;">' + ev + '</h1>');
+      w.document.write('<p style="margin:0 0 18px;font-size:13px;color:#cbd5e1;">' + venue + '</p>');
+      w.document.write('<div style="background:rgba(255,255,255,0.06);border-radius:12px;padding:16px;margin-bottom:16px;">');
+      w.document.write('<div style="font-size:11px;color:#94a3b8;text-transform:uppercase;">Admit Guest</div>');
+      w.document.write('<div style="font-size:20px;font-weight:800;margin:4px 0;">' + guest + '</div>');
+      w.document.write('<div style="font-size:13px;color:#34d399;font-weight:700;">Aso-Ebi Reserved: ' + qty + ' Set(s)</div>');
+      w.document.write('</div>');
+      w.document.write('<div style="border:2px dashed rgba(245,158,11,0.5);padding:12px;border-radius:10px;font-family:monospace;font-size:16px;letter-spacing:2px;color:#fbbf24;">PASS ID: ' + passId + '</div>');
+      w.document.write('<p style="font-size:11px;color:#64748b;margin-top:18px;">Digital Pass System by Isco Branding Studio (isco-branding-studio.pages.dev)</p>');
+      w.document.write('</div></body></html>');
       w.document.close();
       w.print();
     }
     function printResume() {
       var name = document.getElementById('cvNamePreview').textContent;
       var title = document.getElementById('cvTitlePreview').textContent;
-      var w = window.open('', '_blank', 'width=650,height=750');
-      w.document.write('<div style="font-family:Arial,sans-serif;padding:40px;line-height:1.6;"><h1 style="margin-bottom:4px;">' + name + '</h1><p style="color:#059669;font-weight:bold;margin-top:0;">' + title + '</p><hr><p><strong>Summary:</strong> Results-driven professional delivering high-impact digital and brand solutions across Nigeria.</p><p><strong>Experience:</strong> Senior Specialist (2022 - Present) &bull; Led key client launches and digital growth initiatives.</p><small>Generated via Isco Smart CV Web App</small></div>');
+      var w = window.open('', '_blank', 'width=720,height=850');
+      w.document.write('<html><body style="margin:0;padding:36px;font-family:Arial,sans-serif;color:#0f172a;line-height:1.55;">');
+      w.document.write('<div style="border-bottom:4px solid #0b1120;padding-bottom:16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">');
+      w.document.write('<div><h1 style="margin:0;font-size:28px;color:#0b1120;">' + name + '</h1><div style="font-size:15px;font-weight:700;color:#059669;margin-top:4px;">' + title + '</div></div>');
+      w.document.write('<div style="text-align:right;font-size:12px;color:#475569;">Lagos / Abuja, Nigeria<br>iscobrandings@gmail.com</div></div>');
+      w.document.write('<h3 style="text-transform:uppercase;font-size:13px;letter-spacing:1px;color:#0b1120;border-bottom:1px solid #cbd5e1;padding-bottom:4px;">Executive Summary</h3>');
+      w.document.write('<p style="font-size:14px;">High-impact specialist with proven experience designing, launching, and scaling modern digital products and brand systems across Nigeria.</p>');
+      w.document.write('<h3 style="text-transform:uppercase;font-size:13px;letter-spacing:1px;color:#0b1120;border-bottom:1px solid #cbd5e1;padding-bottom:4px;margin-top:20px;">Core Experience</h3>');
+      w.document.write('<p style="font-size:14px;margin-bottom:4px;"><strong>Lead Specialist &amp; Strategist</strong> &mdash; 2022 to Present</p>');
+      w.document.write('<ul style="font-size:13.5px;margin-top:4px;"><li>Directed end-to-end digital brand launches, boosting mobile customer conversion by 48%.</li><li>Streamlined client onboarding and automated customer workflows.</li></ul>');
+      w.document.write('<h3 style="text-transform:uppercase;font-size:13px;letter-spacing:1px;color:#0b1120;border-bottom:1px solid #cbd5e1;padding-bottom:4px;margin-top:20px;">Core Competencies</h3>');
+      w.document.write('<p style="font-size:13.5px;">Brand Identity &bull; Digital Product Design &bull; Client Acquisition &bull; Project Delivery</p>');
+      w.document.write('<div style="margin-top:32px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b;text-align:center;">Interactive Resume &amp; Instant PDF Engine built by Isco Branding Studio</div>');
+      w.document.write('</body></html>');
       w.document.close();
       w.print();
     }
