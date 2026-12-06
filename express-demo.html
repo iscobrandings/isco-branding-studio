@@ -490,7 +490,10 @@
                 "*Status:* Transfer Completed\n" +
                 "----------------------------------\n" +
                 "Sent via Isco Smart Campus Bio-Link";
-      var phone = "2349157679631"; window.location.href = "https://whatsapp.com" + phone + "&text=" + encodeURIComponent(msg);
+            var waParams = new URLSearchParams();
+      waParams.set("phone", "2349157679631");
+      waParams.set("text", msg);
+      window.location.assign("https://whatsapp.com?" + waParams.toString());
     }
   </script>
 </body>
