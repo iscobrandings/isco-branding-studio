@@ -302,7 +302,56 @@
       }, 250);
     });
   </script>
-  </body>
+    <div id="iscoBackdrop" class="isco-backdrop"></div>
+  <aside id="iscoDrawer" class="isco-drawer" aria-label="Site Sections">
+    <div>
+      <div class="drawer-head">
+        <strong style="color: #fbbf24; font-size: 0.95rem;">Isco Branding Studio</strong>
+        <button type="button" id="iscoDrawerClose" class="drawer-close">&times;</button>
+      </div>
+
+      <div class="drawer-group-title">Studio &amp; Solutions</div>
+      <a href="index.html" class="drawer-link"><span>Home Overview</span> <span class="drawer-tag">Start</span></a>
+      <a href="index.html#about-us" class="drawer-link" onclick="toggleIscoDrawer(false)"><span>About Us</span> <span class="drawer-tag">Story</span></a>
+      <a href="services.html" class="drawer-link"><span>All Packages &amp; Pricing</span> <span class="drawer-tag">From &#8358;5k</span></a>
+      <a href="portfolio.html" class="drawer-link"><span>Work &amp; Full Catalog</span> <span class="drawer-tag">9 Builds</span></a>
+
+      <div class="drawer-group-title">Interactive Live Demos</div>
+      <a href="demo.html" class="drawer-link"><span>Business Order + PDF Demo</span> <span class="drawer-tag">&#8358;45k+</span></a>
+      <a href="express-demo.html" class="drawer-link"><span>Express, Aza &amp; Campus Demo</span> <span class="drawer-tag">&#8358;5k&ndash;&#8358;25k</span></a>
+      <a href="preview.html" class="drawer-link"><span>Custom Brand Mockup Tool</span> <span class="drawer-tag">Live</span></a>
+
+      <div class="drawer-group-title">Direct Action &amp; Legal</div>
+      <span>Brand Identity &amp; Logo Quote</span> <span class="drawer-tag">Custom</span></a>
+      <a href="terms.html" class="drawer-link"><span>Terms of Service &amp; Privacy</span> <span class="drawer-tag">Updated</span></a>
+      <a href="contact.html" class="drawer-link" style="background: #10b981; color: #000; font-weight: 800; margin-top: 8px;"><span>Book 24-Hr Build Slot</span> <span>&rarr;</span></a>
+    </div>
+
+    <div style="font-size: 0.78rem; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;">
+      <div>Lagos &bull; Abuja &bull; Port Harcourt</div>
+      <div style="margin-top: 4px; color: #34d399;">WhatsApp: 0915 767 9631</div>
+    </div>
+  </aside>
+  <script>
+    function toggleIscoDrawer(open) {
+      var d = document.getElementById("iscoDrawer");
+      var b = document.getElementById("iscoBackdrop");
+      if (!d || !b) return;
+      if (open) { d.classList.add("open"); b.classList.add("open"); }
+      else { d.classList.remove("open"); b.classList.remove("open"); }
+    }
+    document.addEventListener("DOMContentLoaded", function() {
+      var btns = document.querySelectorAll(".menu-trigger");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function() { toggleIscoDrawer(true); });
+      }
+      var closeBtn = document.getElementById("iscoDrawerClose");
+      var backdrop = document.getElementById("iscoBackdrop");
+      if (closeBtn) closeBtn.addEventListener("click", function() { toggleIscoDrawer(false); });
+      if (backdrop) backdrop.addEventListener("click", function() { toggleIscoDrawer(false); });
+    });
+  </script>
+</body>
 </html>
 
 

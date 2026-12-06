@@ -3,82 +3,158 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms of Service &amp; Privacy &mdash; Isco Branding Studio</title>
-  <meta name="description" content="Project terms, 70/30 payment milestones, revision policy, and privacy commitment for Isco Branding Studio." />
+  <title>Terms of Service &amp; Privacy Policy &mdash; Isco Branding Studio</title>
+  <meta name="description" content="Official Terms of Service, Milestone Payment Policy, Hosting Terms, and NDPA Privacy Notice for Isco Branding Studio." />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    html, body { max-width: 100%; overflow-x: hidden; }
-    @media (max-width: 640px) {
-      .nav-bar { flex-direction: column; gap: 12px; padding: 14px 0; }
-      .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 0.9rem; }
-      .hero h1 { font-size: 1.85rem; line-height: 1.2; }
-    }
-    .floating-cta {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 999;
-      background: #10b981;
-      color: #06281e;
-      font-weight: 700;
-      padding: 12px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
-      font-size: 0.92rem;
-    }
-  </style>
   <link rel="icon" type="image/png" href="image/logo.png">
+<style id="isco-nav-system">
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .site-header {
+    position: sticky; top: 0; z-index: 900;
+    background: rgba(11, 17, 32, 0.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .nav-bar {
+    display: flex !important; flex-direction: row !important;
+    justify-content: space-between !important; align-items: center !important;
+    padding: 12px 0 !important; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; }
+  .brand span { white-space: nowrap; font-size: 1.02rem; }
+  .desktop-links { display: flex; align-items: center; gap: 18px; }
+  .desktop-links a { font-size: 0.92rem; font-weight: 600; text-decoration: none; opacity: 0.88; transition: opacity 0.2s; }
+  .desktop-links a:hover, .desktop-links a.active { opacity: 1; color: #f59e0b; }
+  .menu-trigger {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fbbf24; padding: 8px 14px; border-radius: 10px;
+    font-weight: 700; font-size: 0.88rem; cursor: pointer;
+  }
+  .menu-trigger:hover { background: #f59e0b; color: #000000; }
+  @media (max-width: 860px) {
+    .desktop-links { display: none !important; }
+  }
+
+  /* Slide-Out Institutional Drawer */
+  .isco-backdrop {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68);
+    z-index: 1000; display: none; opacity: 0; transition: opacity 0.2s ease;
+  }
+  .isco-backdrop.open { display: block; opacity: 1; }
+  .isco-drawer {
+    position: fixed; top: 0; right: -320px; width: 295px; max-width: 85vw; height: 100vh;
+    background: #0b1120; border-left: 1px solid rgba(245, 158, 11, 0.35);
+    z-index: 1001; padding: 22px 20px; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: right 0.25s ease; overflow-y: auto;
+  }
+  .isco-drawer.open { right: 0; }
+  .drawer-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .drawer-close {
+    background: rgba(255,255,255,0.08); border: none; color: #fff;
+    width: 32px; height: 32px; border-radius: 8px; font-size: 1.1rem; cursor: pointer;
+  }
+  .drawer-group-title {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: #94a3b8; font-weight: 800; margin: 18px 0 8px;
+  }
+  .drawer-link {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px; border-radius: 10px; text-decoration: none;
+    color: #f8fafc; font-weight: 600; font-size: 0.92rem; margin-bottom: 4px;
+    background: rgba(255,255,255,0.03);
+  }
+  .drawer-link:hover { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+  .drawer-tag { font-size: 0.72rem; color: #34d399; font-weight: 700; }
+</style>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-bar">
       <a href="index.html" class="brand">
-        <img src="image/logo.png" alt="Isco Branding Studio" style="height: 38px; width: 38px; border-radius: 50%; object-fit: cover; display: block;">
+        <img src="image/logo.png" alt="Isco Branding Studio" style="height: 36px; width: 36px; border-radius: 50%; object-fit: cover; display: block;">
         <span>Isco Branding Studio</span>
       </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html">Home</a>
-        <a href="services.html">Packages</a>
-        <a href="demo.html">Live Demo</a>
-        <a href="portfolio.html">Work</a>
-        <a href="contact.html" class="btn btn-primary btn-sm">Book 24-Hr Slot</a>
-      </nav>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <nav class="desktop-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="services.html">Packages</a>
+          <a href="demo.html">Business Demo</a>
+          <a href="express-demo.html">Express Demo</a>
+          <a href="portfolio.html">Work</a>
+          <a href="contact.html" class="btn btn-primary btn-sm">Book 24-Hr Slot</a>
+        </nav>
+        <button type="button" class="menu-trigger" onclick="toggleIscoDrawer(true)" aria-label="Open Navigation Menu">
+          <span>&#9776;</span> <span>Sections</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero" style="padding-bottom: 24px;">
+    <section class="hero" style="padding-bottom: 20px;">
       <div class="container">
-        <div class="badge">Studio Policy &bull; Clear &amp; Fair</div>
-        <h1>Terms of Service &amp; <span>Privacy Commitment</span>.</h1>
-        <p class="lead">
-          Last updated: December 2026 &bull; Isco Branding Studio (Independent Creative &amp; Digital Studio, Lagos, Nigeria).
-        </p>
+        <div class="badge">Last Updated: December 2026 &bull; Lagos, Nigeria</div>
+        <h1>Terms of Service &amp; <span>Privacy Policy</span></h1>
+        <p class="lead">Clear, transparent commercial terms governing all digital builds, bio-link apps, and visual branding services delivered by Isco Branding Studio.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container" style="display: grid; gap: 20px;">
+    <section class="section" style="padding-top: 10px;">
+      <div class="container" style="display: grid; gap: 20px; max-width: 880px;">
+
         <div class="card">
-          <h3>1. Payment Milestones (70% / 30%)</h3>
-          <p>A non-refundable 70% mobilization deposit is required to schedule and begin production. The remaining 30% balance is due upon staging preview approval prior to final handover and live deployment.</p>
+          <div class="section-eyebrow">1. Scope of Services</div>
+          <h3>Covered Digital &amp; Branding Products</h3>
+          <p>These terms govern all packages commissioned from Isco Branding Studio, including:</p>
+          <ul class="feature-list">
+            <li><strong>Campus, Fellowship &amp; Chapel Bio-Links (&#8358;5,000):</strong> 5.0-scale CGPA calculators, PDF assignment cover generators, and 1-tap chapel offering/dues account bio-links.</li>
+            <li><strong>Smart &ldquo;Aza&rdquo; &amp; Instant Receipt Links (&#8358;10,000):</strong> Single-page payment copy cards, transfer purpose selectors, and client-side PDF receipt generators.</li>
+            <li><strong>Personal &amp; Event Express Bio-Links (&#8358;25,000):</strong> Event RSVP &amp; VIP Gate-Pass apps, Smart Digital Business Cards (.vcf), and Interactive CV + PDF Resume links.</li>
+            <li><strong>Business Storefront &amp; Order Engines (&#8358;45,000 &ndash; &#8358;130,000):</strong> Custom WhatsApp quote calculators, Auto-PDF proforma invoice generators, and multi-page brand websites.</li>
+            <li><strong>Studio Foundation Services:</strong> Custom logo design, brand identity systems, and promotional marketing graphics.</li>
+          </ul>
         </div>
 
         <div class="card">
-          <h3>2. Turnaround Time &amp; Client Content</h3>
-          <p>Standard 24-hour and 48-hour turnaround clocks start once both the 70% deposit and complete price list/brand assets are received. Delays in supplying product prices or feedback extend delivery accordingly.</p>
+          <div class="section-eyebrow">2. Payment &amp; Turnaround Policy</div>
+          <h3>Upfront &amp; 70 / 30 Milestone Structure</h3>
+          <ul class="feature-list">
+            <li><strong>Express &amp; Campus Builds (&#8358;5,000 &amp; &#8358;10,000):</strong> Due 100% upfront upon submission of brief to guarantee 12&ndash;24 hour express delivery.</li>
+            <li><strong>Standard &amp; Studio Builds (&#8358;25,000 &ndash; &#8358;130,000 &amp; Custom Branding):</strong> Require a <strong>70% non-refundable mobilization deposit</strong> to lock your 24&ndash;48 hour build slot, with the <strong>30% completion balance</strong> due upon staging preview approval prior to final handover.</li>
+            <li><strong>Turnaround Clock:</strong> Delivery timelines begin only after both the required deposit and complete client materials (prices, logo, account details, and WhatsApp number) are received.</li>
+          </ul>
         </div>
 
         <div class="card">
-          <h3>3. Hosting &amp; Custom Domains</h3>
-          <p>All builds are engineered as zero-monthly-fee static web applications deployed on global edge CDN (<code>*.pages.dev</code>). If a client prefers a custom <code>.com</code> or <code>.com.ng</code> domain, annual domain registration fees are paid directly to the client's chosen registrar.</p>
+          <div class="section-eyebrow">3. Hosting, Domains &amp; Revisions</div>
+          <h3>&#8358;0 Monthly Hosting &amp; Post-Launch Updates</h3>
+          <ul class="feature-list">
+            <li><strong>Zero Recurring Hosting Fees:</strong> Standard static web apps are deployed on global edge CDN infrastructure (<code>.pages.dev</code>) with &#8358;0 monthly server fees under standard fair-use traffic limits.</li>
+            <li><strong>Custom Domains:</strong> Registration and annual renewal fees for custom domains (such as <code>.com.ng</code> or <code>.com</code>) are paid directly by the client to their chosen domain registrar.</li>
+            <li><strong>Revisions:</strong> Each package includes 1 to 2 rounds of minor text or price adjustments within 7 days of launch. Major structural redesigns or full catalog overhauls after handover attract a nominal update fee.</li>
+          </ul>
         </div>
 
         <div class="card">
-          <h3>4. Privacy &amp; Data Handling</h3>
-          <p>Our Smart Quote and Auto-PDF tools run locally inside the buyer's browser. We do not sell, rent, or harvest customer order data or personal contact details submitted through our forms.</p>
+          <div class="section-eyebrow">4. Acceptable Use &amp; Financial Disclaimer</div>
+          <h3>Client Responsibility &amp; Fraud Prevention</h3>
+          <p>Isco Branding Studio provides frontend software interfaces and visual branding only. We are not a bank, payment processor, or escrow agent. Clients are solely responsible for verifying that all bank account numbers, business names, event details, and product claims supplied to us are accurate, lawful, and authorized. Any attempt to use our bio-links for impersonation, phishing, or fraudulent collection will result in immediate takedown without refund.</p>
         </div>
+
+        <div class="card">
+          <div class="section-eyebrow">5. Privacy Policy (NDPA Compliance)</div>
+          <h3>How We Handle Client &amp; End-User Data</h3>
+          <ul class="feature-list">
+            <li><strong>Zero Server Storage of End-User Orders:</strong> Calculations, PDF invoices, gate passes, and WhatsApp checkout messages generated on our client apps run locally inside the visitor&rsquo;s browser and transmit directly to the business owner&rsquo;s WhatsApp.</li>
+            <li><strong>Client Onboarding Data:</strong> We collect your name, business details, phone number, and logo strictly to build and support your commissioned project and never sell or rent your data to third parties.</li>
+            <li><strong>Contact Desk:</strong> For data updates, takedown requests, or support, contact <strong>iscobrandings@gmail.com</strong> or WhatsApp <strong>+234 915 767 9631</strong>.</li>
+          </ul>
+        </div>
+
       </div>
     </section>
   </main>
@@ -93,17 +169,12 @@
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="services.html">Packages</a>
-        <a href="demo.html">Live Demo</a>
-        <a href="portfolio.html">Portfolio</a>
+        <a href="demo.html">Business Demo</a>
+        <a href="express-demo.html">Express Demo</a>
+        <a href="portfolio.html">Work</a>
         <a href="contact.html">Contact</a>
       </div>
     </div>
   </footer>
-
-  <a href="https://wa.me." class="floating-cta" target="_blank" rel="noopener">Chat on WhatsApp &rarr;</a>
-
-  </body>
+</body>
 </html>
-
-
-
