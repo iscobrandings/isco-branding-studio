@@ -273,17 +273,23 @@
             </div>
             <input type="text" id="stuTopicInput" class="demo-input" placeholder="Assignment Topic (e.g. Data Structures & Algorithms)">
 
-            <div class="copy-pill">
+                        <div class="copy-pill">
               <div>
                 <div style="font-size: 0.75rem; opacity: 0.8;">Chapel Offering / Fellowship Dues / Course-Rep Aza</div>
-                <strong>8123456789 &bull; Chinedu Okafor</strong>
+                <strong>8123456789 &bull; Chinedu Okafor (OPay)</strong>
               </div>
               <button class="mini-btn" onclick="copyText('8123456789', this)">Copy</button>
             </div>
 
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <input type="number" id="stuPayAmt" class="demo-input" value="2500" placeholder="Amount Paid (NGN)">
+              <input type="text" id="stuPayPurpose" class="demo-input" value="CSC 301 Handout / Dues" placeholder="Purpose (e.g. Offering)">
+            </div>
+
             <div class="action-stack">
-              <button class="btn btn-primary" style="width: 100%;" onclick="printAssignmentCover()">Download Printable PDF Assignment Cover</button>
-              <a href="contact.html?pkg=Campus+Survival+CGPA+Link+(NGN+5,000)" class="btn btn-secondary" style="width: 100%; text-align: center;">Order Student Link (&#8358;5,000) &rarr;</a>
+              <button class="btn btn-primary" style="width: 100%; background: #10b981; color: #000;" onclick="sendCampusWhatsApp()">1-Tap Send Payment Confirmation to WhatsApp &rarr;</button>
+              <button class="btn btn-secondary" style="width: 100%;" onclick="printAssignmentCover()">Download Printable PDF Assignment Cover</button>
+              <a href="contact.html?pkg=Campus+Survival+CGPA+Link+(NGN+5,000)" class="btn btn-secondary" style="width: 100%; text-align: center;">Order Student / Chapel Link (&#8358;5,000) &rarr;</a>
             </div>
           </div>
 
@@ -367,7 +373,24 @@
       w.document.close();
       w.print();
     }
-        function calcUniCgpa() {
+            function sendCampusWhatsApp() {
+      var stu = document.getElementById('stuNamePreview').textContent;
+      var matric = document.getElementById('stuMatricInput').value || "210402015";
+      var amt = parseFloat(document.getElementById('stuPayAmt').value) || 2500;
+      var purpose = document.getElementById('stuPayPurpose').value || "Dues / Offering";
+      var ref = "CMP-" + Math.floor(1000 + Math.random() * 9000);
+      var msg = "*NEW CAMPUS / CHAPEL PAYMENT ALERT* \uD83C\uDF93\n" +
+                "----------------------------------\n" +
+                "*Name:* " + stu + " (" + matric + ")\n" +
+                "*Purpose:* " + purpose + "\n" +
+                "*Amount Paid:* \u20A6" + amt.toLocaleString('en-NG') + "\n" +
+                "*Ref ID:* #" + ref + "\n" +
+                "*Status:* Transfer Completed \u2705\n" +
+                "----------------------------------\n" +
+                "Sent via Isco Smart Campus Bio-Link";
+      window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
+    }
+    function calcUniCgpa() {
       var prev = parseFloat(document.getElementById('prevCgpa').value) || 0;
       var sem = parseFloat(document.getElementById('semTargetGrade').value) || 0;
       var avg = ((prev * 2) + sem) / 3;
