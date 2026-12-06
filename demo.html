@@ -47,18 +47,90 @@
     @media (max-width: 820px) { .demo-layout { grid-template-columns: 1fr; } }
   </style>
   <link rel="icon" type="image/png" href="image/logo.png">
+<style id="isco-nav-system">
+  html, body { max-width: 100%; overflow-x: hidden; }
+  .site-header {
+    position: sticky; top: 0; z-index: 900;
+    background: rgba(11, 17, 32, 0.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .nav-bar {
+    display: flex !important; flex-direction: row !important;
+    justify-content: space-between !important; align-items: center !important;
+    padding: 12px 0 !important; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; }
+  .brand span { white-space: nowrap; font-size: 1.02rem; }
+  .desktop-links { display: flex; align-items: center; gap: 18px; }
+  .desktop-links a { font-size: 0.92rem; font-weight: 600; text-decoration: none; opacity: 0.88; transition: opacity 0.2s; }
+  .desktop-links a:hover, .desktop-links a.active { opacity: 1; color: #f59e0b; }
+  .menu-trigger {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fbbf24; padding: 8px 14px; border-radius: 10px;
+    font-weight: 700; font-size: 0.88rem; cursor: pointer;
+  }
+  .menu-trigger:hover { background: #f59e0b; color: #000000; }
+  @media (max-width: 860px) {
+    .desktop-links { display: none !important; }
+  }
+
+  /* Slide-Out Institutional Drawer */
+  .isco-backdrop {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68);
+    z-index: 1000; display: none; opacity: 0; transition: opacity 0.2s ease;
+  }
+  .isco-backdrop.open { display: block; opacity: 1; }
+  .isco-drawer {
+    position: fixed; top: 0; right: -320px; width: 295px; max-width: 85vw; height: 100vh;
+    background: #0b1120; border-left: 1px solid rgba(245, 158, 11, 0.35);
+    z-index: 1001; padding: 22px 20px; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: right 0.25s ease; overflow-y: auto;
+  }
+  .isco-drawer.open { right: 0; }
+  .drawer-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .drawer-close {
+    background: rgba(255,255,255,0.08); border: none; color: #fff;
+    width: 32px; height: 32px; border-radius: 8px; font-size: 1.1rem; cursor: pointer;
+  }
+  .drawer-group-title {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: #94a3b8; font-weight: 800; margin: 18px 0 8px;
+  }
+  .drawer-link {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 12px; border-radius: 10px; text-decoration: none;
+    color: #f8fafc; font-weight: 600; font-size: 0.92rem; margin-bottom: 4px;
+    background: rgba(255,255,255,0.03);
+  }
+  .drawer-link:hover { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+  .drawer-tag { font-size: 0.72rem; color: #34d399; font-weight: 700; }
+</style>
 </head>
 <body>
-  <header class="site-header">
+    <header class="site-header">
     <div class="container nav-bar">
-      <a href="index.html" class="brand"><img src="image/logo.png" alt="Isco Branding Studio" style="height: 38px; width: 38px; border-radius: 50%; object-fit: cover; display: block;"><span>Isco Branding Studio</span></a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html">Home</a>
-        <a href="services.html">Packages</a>
-        <a href="demo.html" class="active">Live Demo</a>
-        <a href="portfolio.html">Work</a>
-        <a href="contact.html" class="btn btn-primary btn-sm">Book 24-Hr Slot</a>
-      </nav>
+      <a href="index.html" class="brand">
+        <img src="image/logo.png" alt="Isco Branding Studio" style="height: 36px; width: 36px; border-radius: 50%; object-fit: cover; display: block;">
+        <span>Isco Branding Studio</span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <nav class="desktop-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="services.html">Packages</a>
+          <a href="demo.html">Business Demo</a>
+          <a href="express-demo.html">Express Demo</a>
+          <a href="portfolio.html">Work</a>
+          <a href="contact.html" class="btn btn-primary btn-sm">Book 24-Hr Slot</a>
+        </nav>
+        <button type="button" class="menu-trigger" onclick="toggleIscoDrawer(true)" aria-label="Open Navigation Menu">
+          <span>&#9776;</span> <span>Sections</span>
+        </button>
+      </div>
     </div>
   </header>
   <main>
