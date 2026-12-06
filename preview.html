@@ -152,6 +152,9 @@
     var initials = words.length > 1 ? (words[0][0] + words[1][0]) : brandName.substring(0, 2);
     document.getElementById("brandInitials").textContent = initials.toUpperCase();
 
+        function escHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
     function renderItems() {
       var box = document.getElementById("catalogList");
       box.innerHTML = "";
@@ -159,7 +162,7 @@
         var row = document.createElement("div");
         row.className = "item-card";
         row.innerHTML =
-          '<div><strong>' + item.name + '</strong><div style="font-size:0.84rem;color:#fbbf24;font-weight:700;">\u20A6' + item.price.toLocaleString("en-NG") + '</div></div>' +
+          '<div><strong>' + escHtml(item.name) + '</strong><div style="font-size:0.84rem;color:#fbbf24;font-weight:700;">\u20A6' + item.price.toLocaleString("en-NG") + '</div></div>' +
           '<div class="qty-box">' +
             '<button class="qty-btn" onclick="changeQty(' + idx + ', -1)">-</button>' +
             '<span style="min-width:18px;text-align:center;font-weight:800;">' + item.qty + '</span>' +
